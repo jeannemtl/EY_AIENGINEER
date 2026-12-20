@@ -38,6 +38,12 @@ class EmbeddingsConfig:
 
 
 @dataclass(frozen=True)
+class EvalConfig:
+    match_threshold: float = 0.80
+    borderline_threshold: float = 0.65
+
+
+@dataclass(frozen=True)
 class LoopConfig:
     max_iterations: int = 8
     max_tool_calls: int = 12
@@ -71,6 +77,7 @@ class Config:
     model: ModelConfig = field(default_factory=ModelConfig)
     judge: JudgeConfig = field(default_factory=JudgeConfig)
     embeddings: EmbeddingsConfig = field(default_factory=EmbeddingsConfig)
+    eval: EvalConfig = field(default_factory=EvalConfig)
     loop: LoopConfig = field(default_factory=LoopConfig)
     validation: ValidationConfig = field(default_factory=ValidationConfig)
     revision: RevisionConfig = field(default_factory=RevisionConfig)
@@ -101,6 +108,8 @@ class Config:
             errors.append("model.num_ctx must be >= 2048")
         if self.judge.name == self.model.name:
             errors.append("judge.name must differ from model.name (step 20a: judge on a different model)")
+        if not 0 < self.eval.borderline_threshold <= self.eval.match_threshold <= 1:
+            errors.append("eval thresholds must satisfy 0 < borderline_threshold <= match_threshold <= 1")
         if errors:
             raise ValueError("Invalid config: " + "; ".join(errors))
         return self
@@ -110,6 +119,7 @@ _SECTIONS = {
     "model": ModelConfig,
     "judge": JudgeConfig,
     "embeddings": EmbeddingsConfig,
+    "eval": EvalConfig,
     "loop": LoopConfig,
     "validation": ValidationConfig,
     "revision": RevisionConfig,

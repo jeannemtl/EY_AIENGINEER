@@ -18,6 +18,10 @@ temperature = 0.0
 [embeddings]
 name = "nomic-embed-text"         # used by the eval's requirement matcher (step 20)
 
+[eval]
+match_threshold = 0.80            # cosine similarity at or above which an extracted requirement matches a ground-truth one
+borderline_threshold = 0.65       # between this and match_threshold, the judge model decides (step 20)
+
 [loop]
 max_iterations = 8                # LLM turns per agent before the loop is cut off (step 8)
 max_tool_calls = 12               # tool executions per agent before the loop is cut off (step 8)
