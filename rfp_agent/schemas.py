@@ -1,7 +1,7 @@
 """JSON contracts between agents (Pydantic). Every hand-off is validated against these.
 
-Step 9: Requirements, the Extracteur's output. Approach (step 12) and Risks (step 15)
-are added in their own steps.
+Step 9: Requirements, the Extracteur's output.
+Step 12: Approach, the Architecte's output. Risks (step 15) is added in its own step.
 """
 
 from __future__ import annotations
@@ -69,3 +69,40 @@ class Requirements(_Strict):
 
     def by_id(self) -> dict[str, Requirement]:
         return {r.id: r for r in self.all_requirements()}
+
+
+class Component(_Strict):
+    id: str = Field(pattern=r"^C-\d{2}$", description="C-01, C-02, ...")
+    name: str = Field(min_length=3, max_length=80)
+    purpose: str = Field(min_length=10, max_length=400, description="What it does and the main technology choice")
+
+
+class CoverageEntry(_Strict):
+    requirement_id: str
+    component_ids: list[str] = Field(min_length=1)
+    how: str = Field(min_length=10, max_length=300, description="How these components meet the requirement")
+
+
+class Approach(_Strict):
+    overview: str = Field(min_length=50, max_length=1500, description="The solution in one paragraph")
+    components: list[Component] = Field(min_length=1)
+    coverage: list[CoverageEntry] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _check_refs(self) -> "Approach":
+        problems = []
+        comp_ids = [c.id for c in self.components]
+        if len(set(comp_ids)) != len(comp_ids):
+            problems.append("duplicate component IDs")
+        known = set(comp_ids)
+        for entry in self.coverage:
+            unknown = [c for c in entry.component_ids if c not in known]
+            if unknown:
+                problems.append(f"{entry.requirement_id} maps to unknown components {unknown}")
+        req_ids = [e.requirement_id for e in self.coverage]
+        dupes = sorted({r for r in req_ids if req_ids.count(r) > 1})
+        if dupes:
+            problems.append(f"requirements mapped more than once: {dupes} (list all components in one entry)")
+        if problems:
+            raise ValueError("; ".join(problems))
+        return self
