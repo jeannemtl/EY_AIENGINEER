@@ -1,7 +1,8 @@
 """JSON contracts between agents (Pydantic). Every hand-off is validated against these.
 
 Step 9: Requirements, the Extracteur's output.
-Step 12: Approach, the Architecte's output. Risks (step 15) is added in its own step.
+Step 12: Approach, the Architecte's output.
+Step 15: Risks, the Critique's output.
 """
 
 from __future__ import annotations
@@ -106,3 +107,44 @@ class Approach(_Strict):
         if problems:
             raise ValueError("; ".join(problems))
         return self
+
+
+Level = Literal["high", "medium", "low"]
+_LEVEL_SCORE = {"high": 3, "medium": 2, "low": 1}
+
+
+class Risk(_Strict):
+    id: str = Field(pattern=r"^R-\d{2}$")
+    title: str = Field(min_length=3, max_length=100)
+    description: str = Field(min_length=10, max_length=500)
+    severity: Level
+    likelihood: Level
+    mitigation: str = Field(min_length=10, max_length=400)
+    requirement_ids: list[str] = Field(default_factory=list, description="Requirements this risk concerns")
+    component_ids: list[str] = Field(default_factory=list, description="Components this risk concerns")
+
+    @model_validator(mode="after")
+    def _cites_something(self) -> "Risk":
+        if not self.requirement_ids and not self.component_ids:
+            raise ValueError(f"{self.id} must cite at least one requirement ID or component ID")
+        return self
+
+    @property
+    def score(self) -> int:
+        return _LEVEL_SCORE[self.severity] * _LEVEL_SCORE[self.likelihood]
+
+
+class BlockingGap(_Strict):
+    description: str = Field(min_length=10, max_length=400, description="What the approach gets wrong or leaves out")
+    requirement_ids: list[str] = Field(min_length=1)
+
+
+class Risks(_Strict):
+    risks: list[Risk] = Field(min_length=1)
+    assumptions: list[str] = Field(description="Fragile assumptions the approach relies on")
+    open_questions: list[str] = Field(description="Questions to put to the client")
+    blocking_gaps: list[BlockingGap] = Field(description="Problems serious enough to send the approach back")
+
+    def ranked(self) -> list[Risk]:
+        """Highest severity x likelihood first; ties keep the Critique's order."""
+        return sorted(self.risks, key=lambda r: -r.score)
