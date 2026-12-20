@@ -52,3 +52,12 @@ def test_markdown_lists_unresolved_gaps():
     s = merge("r", "m", {}, "x.md", 1, Requirements.model_validate(REQS), Approach.model_validate(APPROACH),
               Risks.model_validate(risks))
     assert "Unresolved blocking gaps (after 1 revision round(s))" in to_markdown(s)
+
+
+def test_rfp_too_long_for_context_fails_fast():
+    import pytest
+
+    from rfp_agent.pipeline import check_context
+    check_context("x" * 4000, 16384)  # ~1000 tokens: fine
+    with pytest.raises(ValueError, match="Raise num_ctx"):
+        check_context("x" * 40000, 16384)  # ~10000 tokens > half of 16384

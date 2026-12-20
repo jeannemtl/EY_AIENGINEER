@@ -46,6 +46,20 @@ def design_and_review(
     return approach, risks, rounds
 
 
+CHARS_PER_TOKEN = 4  # rough, conservative for English
+CONTEXT_SHARE = 0.5  # the RFP may use at most half the window; prompts, tools and answers need the rest
+
+
+def check_context(text: str, num_ctx: int) -> None:
+    """Fail fast if the RFP is too long for the configured window, instead of letting Ollama truncate it."""
+    estimated = len(text) // CHARS_PER_TOKEN
+    if estimated > num_ctx * CONTEXT_SHARE:
+        raise ValueError(
+            f"The RFP is about {estimated} tokens, more than half of model.num_ctx ({num_ctx}). "
+            f"Ollama would silently cut the input. Raise num_ctx in config.toml to at least {estimated * 2}."
+        )
+
+
 def run_pipeline(cfg: Config, client: LLMClient | None = None, input_path: str | None = None,
                  out_root: str | None = None) -> tuple[Summary, Path]:
     """Run the whole pipeline once. Returns the summary and the run's output folder."""
@@ -56,7 +70,9 @@ def run_pipeline(cfg: Config, client: LLMClient | None = None, input_path: str |
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.json").write_text(json.dumps(cfg.to_dict(), indent=2))
 
-    index = parse_sections(load_rfp(source))
+    text = load_rfp(source)
+    check_context(text, cfg.model.num_ctx)
+    index = parse_sections(text)
     versions = {n: load_prompt(n, cfg.paths.prompts)[1] for n in ("extracteur", "architecte", "critique")}
     debug_path = run_dir / "messages.jsonl" if cfg.trace.debug else None
     with Tracer(run_dir / "trace.jsonl", run_id, client.model, cfg.pricing, debug_path) as tracer, Stopwatch() as sw:

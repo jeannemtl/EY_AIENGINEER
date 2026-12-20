@@ -72,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         cfg = cfg.override("trace", debug=True)
     try:
         summary, run_dir = run_pipeline(cfg, input_path=args.input)
-    except (LLMError, StageFailed) as e:
+    except (LLMError, StageFailed, ValueError) as e:
         print(f"Run failed: {e}", file=sys.stderr)
         return 1
     print(f"Run {summary.run_id} complete: {counts(summary)}")
