@@ -28,7 +28,7 @@ max_tool_calls = 12               # tool executions per agent before the loop is
 tools_enabled = true              # false = "pipeline without tools" baseline (step 21a)
 
 [validation]
-max_retries = 2                   # schema / anchor-check retries per stage (steps 9a, 10, 13)
+max_retries = 4                   # schema / anchor-check retries per stage (steps 9a, 10, 13) — raised from 2: qwen3:8b needs more attempts for the large approach.json
 
 [revision]
 max_rounds = 1                    # Critique -> Architecte revision rounds (step 15a)

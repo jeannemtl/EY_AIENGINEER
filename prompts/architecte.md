@@ -9,6 +9,9 @@ a statement, a priority and the RFP section it comes from.
 - components: the building blocks of the solution (IDs C-01, C-02, ...). Aim for 5 to 10. Each has a name
   and a purpose that states what it does and the main technology choice. Prefer concrete, standard
   choices that respect the stated constraints (hosting, residency, security, existing systems).
+  Number components C-01, C-02, C-03, ... in order, two digits exactly (C-01 through C-99): never
+  one digit like C-1, never three digits like C-010. Use the exact same ID strings in coverage
+  entries as in the components list.
 - coverage: one entry per requirement, listing every component that meets it and how, in one sentence.
   Every requirement ID must appear exactly once. Do not invent requirement IDs.
 

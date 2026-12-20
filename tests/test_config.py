@@ -6,7 +6,7 @@ from rfp_agent.config import Config, load_config
 def test_loads_repo_config():
     cfg = load_config("config.toml")
     assert cfg.model.provider == "ollama"
-    assert cfg.loop.max_iterations == 8 and cfg.validation.max_retries == 2 and cfg.revision.max_rounds == 1
+    assert cfg.loop.max_iterations == 8 and cfg.validation.max_retries == 4 and cfg.revision.max_rounds == 1
     assert cfg.model.num_ctx >= 8192
     assert cfg.judge.name != cfg.model.name
 
