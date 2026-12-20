@@ -7,13 +7,33 @@ Step 15: Risks, the Critique's output.
 
 from __future__ import annotations
 
-from typing import Literal
+import re
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Priority = Literal["must", "should", "may"]
 
 CATEGORY_PREFIX = {"functional": "FR", "technical": "TR", "implicit": "IR"}
+
+
+_ID = re.compile(r"^\s*([A-Za-z]+)\s*-?\s*0*(\d+)\s*$")
+
+
+def canonical_id(value: Any) -> Any:
+    """Normalise ID spelling so the same ID always compares equal: C-010, C-10, c10 -> C-10; FR-1 -> FR-01.
+
+    Small models pad numbers inconsistently between sections of one answer (observed with
+    qwen3:8b defining C-10 but citing C-010). Normalising is deterministic and loses
+    nothing, so it is done in code rather than retried."""
+    if not isinstance(value, str):
+        return value
+    m = _ID.match(value)
+    return f"{m[1].upper()}-{int(m[2]):02d}" if m else value
+
+
+def _canonical_list(values: Any) -> Any:
+    return [canonical_id(v) for v in values] if isinstance(values, list) else values
 
 
 class _Strict(BaseModel):
@@ -30,6 +50,8 @@ class Requirement(_Strict):
         default=None, max_length=300, description="Implicit requirements only: why the anchor implies this requirement"
     )
 
+    _norm_id = field_validator("id", mode="before")(canonical_id)
+
 
 class Ambiguity(_Strict):
     id: str = Field(pattern=r"^AMB-\d{2,3}$")
@@ -37,6 +59,8 @@ class Ambiguity(_Strict):
     source_section: str
     anchor: str = Field(min_length=8, max_length=300, description="Exact quote of the unclear passage")
     question: str = Field(min_length=10, max_length=300, description="Clarifying question to put to the client")
+
+    _norm_id = field_validator("id", mode="before")(canonical_id)
 
 
 class Requirements(_Strict):
@@ -77,11 +101,16 @@ class Component(_Strict):
     name: str = Field(min_length=3, max_length=80)
     purpose: str = Field(min_length=10, max_length=400, description="What it does and the main technology choice")
 
+    _norm_id = field_validator("id", mode="before")(canonical_id)
+
 
 class CoverageEntry(_Strict):
     requirement_id: str
     component_ids: list[str] = Field(min_length=1)
     how: str = Field(min_length=10, max_length=300, description="How these components meet the requirement")
+
+    _norm_req = field_validator("requirement_id", mode="before")(canonical_id)
+    _norm_comps = field_validator("component_ids", mode="before")(_canonical_list)
 
 
 class Approach(_Strict):
@@ -99,7 +128,8 @@ class Approach(_Strict):
         for entry in self.coverage:
             unknown = [c for c in entry.component_ids if c not in known]
             if unknown:
-                problems.append(f"{entry.requirement_id} maps to unknown components {unknown}")
+                problems.append(f"{entry.requirement_id} maps to unknown components {unknown} "
+                                f"(the components you defined are {sorted(known)})")
         req_ids = [e.requirement_id for e in self.coverage]
         dupes = sorted({r for r in req_ids if req_ids.count(r) > 1})
         if dupes:
@@ -123,6 +153,9 @@ class Risk(_Strict):
     requirement_ids: list[str] = Field(default_factory=list, description="Requirements this risk concerns")
     component_ids: list[str] = Field(default_factory=list, description="Components this risk concerns")
 
+    _norm_id = field_validator("id", mode="before")(canonical_id)
+    _norm_lists = field_validator("requirement_ids", "component_ids", mode="before")(_canonical_list)
+
     @model_validator(mode="after")
     def _cites_something(self) -> "Risk":
         if not self.requirement_ids and not self.component_ids:
@@ -137,6 +170,8 @@ class Risk(_Strict):
 class BlockingGap(_Strict):
     description: str = Field(min_length=10, max_length=400, description="What the approach gets wrong or leaves out")
     requirement_ids: list[str] = Field(min_length=1)
+
+    _norm_lists = field_validator("requirement_ids", mode="before")(_canonical_list)
 
 
 class Risks(_Strict):

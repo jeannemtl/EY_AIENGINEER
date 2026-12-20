@@ -64,3 +64,29 @@ def test_architecte_end_to_end_with_coverage_retry(tmp_path):
     assert "not mapped" in client.requests[2]["messages"][-1]["content"]
     events = [r["event"] for r in read_trace(tmp_path / "t.jsonl") if r["type"] == "event"]
     assert events == ["validation_retry", "stage_done"]
+
+
+def test_canonical_id():
+    from rfp_agent.schemas import canonical_id
+    assert [canonical_id(x) for x in ["C-010", "C-10", "c10", " C-1 ", "FR-1", "FR-001", "TR-12", "AMB-3"]] == \
+        ["C-10", "C-10", "C-10", "C-01", "FR-01", "FR-01", "TR-12", "AMB-03"]
+    assert canonical_id("not an id") == "not an id" and canonical_id(5) == 5
+
+
+def test_inconsistent_id_padding_observed_with_qwen3_now_validates():
+    # Real failure from a local qwen3:8b run: components defined as C-01..C-10, coverage citing C-010 and C-1.
+    comps = [{"id": f"C-{i:02d}", "name": f"Component {i}", "purpose": "Does one part of the job."} for i in range(1, 11)]
+    data = {"overview": OVERVIEW, "components": comps, "coverage": [
+        {"requirement_id": "FR-1", "component_ids": ["C-010"], "how": "Handled by the tenth component."},
+        {"requirement_id": "FR-02", "component_ids": ["C-1", "C-02"], "how": "Handled by the first two."},
+        {"requirement_id": "TR-001", "component_ids": ["c03"], "how": "Handled by the third component."}]}
+    a = Approach.model_validate(data)
+    assert [e.component_ids for e in a.coverage] == [["C-10"], ["C-01", "C-02"], ["C-03"]]
+    assert coverage_feedback(a, REQS) is None  # FR-1 and TR-001 count as FR-01 and TR-01
+
+
+def test_unknown_component_error_lists_the_defined_ids():
+    bad = _approach("FR-01")
+    bad["coverage"][0]["component_ids"] = ["C-11"]
+    with pytest.raises(ValidationError, match=r"the components you defined are \['C-01', 'C-02'\]"):
+        Approach.model_validate(bad)

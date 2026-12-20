@@ -3,12 +3,12 @@ stage check (steps 12-13) and by the Critique's check_coverage tool (step 15).""
 
 from __future__ import annotations
 
-from rfp_agent.schemas import Approach, Requirements, Risks
+from rfp_agent.schemas import Approach, Requirements, Risks, canonical_id
 
 
 def uncovered(requirement_ids: list[str], reqs: Requirements) -> dict[str, list[str]]:
     """Which real requirement IDs are missing from a mapping, and which mapped IDs don't exist."""
-    real, mapped = reqs.requirement_ids(), set(requirement_ids)
+    real, mapped = reqs.requirement_ids(), {canonical_id(r) for r in requirement_ids}
     return {"uncovered": [r for r in real if r not in mapped],
             "unknown": sorted(mapped - set(real))}
 
