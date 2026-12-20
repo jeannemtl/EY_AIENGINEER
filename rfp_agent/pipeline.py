@@ -1,4 +1,8 @@
-"""The pipeline: runs the three agents in order.
+"""The pipeline: runs the three agents in order and writes the outputs.
+
+run_pipeline() covers steps 1-18 end to end: load and index the RFP, open the trace,
+extract, design and review (with the step 15a revision round), merge (step 17) and write
+summary.json, summary.md, the trace and the config used to outputs/runs/<run_id>/ (step 18).
 
 Step 15a: if the Critique lists blocking gaps, they go back to the Architecte for a
 revision, at most cfg.revision.max_rounds times (1 by default). The revised approach is
@@ -8,13 +12,20 @@ open after the last round stay in the output, visible to the reader.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from rfp_agent.architecte import run_architecte
 from rfp_agent.config import Config
 from rfp_agent.critique import run_critique
-from rfp_agent.llm import LLMClient
+from rfp_agent.extracteur import run_extracteur
+from rfp_agent.llm import LLMClient, make_client
+from rfp_agent.loader import load_rfp
+from rfp_agent.merge import Summary, counts, merge, to_markdown
+from rfp_agent.prompts import load_prompt
 from rfp_agent.schemas import Approach, Requirements, Risks
-from rfp_agent.sections import SectionIndex
-from rfp_agent.trace import Tracer
+from rfp_agent.sections import SectionIndex, parse_sections
+from rfp_agent.trace import Stopwatch, Tracer, new_run_id
 
 
 def design_and_review(
@@ -33,3 +44,32 @@ def design_and_review(
     if risks.blocking_gaps:
         tracer.event(agent="pipeline", event="gaps_unresolved", rounds=rounds, count=len(risks.blocking_gaps))
     return approach, risks, rounds
+
+
+def run_pipeline(cfg: Config, client: LLMClient | None = None, input_path: str | None = None,
+                 out_root: str | None = None) -> tuple[Summary, Path]:
+    """Run the whole pipeline once. Returns the summary and the run's output folder."""
+    source = input_path or cfg.paths.input
+    client = client or make_client(cfg.model)
+    run_id = new_run_id()
+    run_dir = Path(out_root or cfg.paths.outputs) / "runs" / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "config.json").write_text(json.dumps(cfg.to_dict(), indent=2))
+
+    index = parse_sections(load_rfp(source))
+    versions = {n: load_prompt(n, cfg.paths.prompts)[1] for n in ("extracteur", "architecte", "critique")}
+    debug_path = run_dir / "messages.jsonl" if cfg.trace.debug else None
+    with Tracer(run_dir / "trace.jsonl", run_id, client.model, cfg.pricing, debug_path) as tracer, Stopwatch() as sw:
+        tracer.event(agent="pipeline", event="run_start", source=source, sections=len(index.ids()),
+                     prompt_versions=versions)
+        try:
+            reqs = run_extracteur(client, tracer, cfg, index)
+            approach, risks, rounds = design_and_review(client, tracer, cfg, index, reqs)
+        except Exception as e:
+            tracer.event(agent="pipeline", event="run_failed", error=f"{type(e).__name__}: {e}")
+            raise
+        summary = merge(run_id, client.model, versions, source, rounds, reqs, approach, risks)
+        (run_dir / "summary.json").write_text(summary.model_dump_json(indent=2))
+        (run_dir / "summary.md").write_text(to_markdown(summary))
+        tracer.event(agent="pipeline", event="run_end", **counts(summary))
+    return summary, run_dir
