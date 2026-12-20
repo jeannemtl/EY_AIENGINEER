@@ -1,0 +1,20 @@
+[project]
+name = "rfp-agent"
+version = "0.1.0"
+description = "Agentic RFP-to-solution-summary pipeline with an evaluation harness and trace-based observability"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.13.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[project.scripts]
+rfp-agent = "rfp_agent.cli:main"
+
+[tool.setuptools]
+packages = ["rfp_agent", "eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
