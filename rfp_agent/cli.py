@@ -1,4 +1,4 @@
-"""Command line entry point: `rfp-agent run | eval | calibrate | trace` (or `python -m rfp_agent ...`)."""
+"""Command line entry point: `rfp-agent run | eval | calibrate | trace | explain` (or `python -m rfp_agent ...`)."""
 
 from __future__ import annotations
 
@@ -31,8 +31,17 @@ def main(argv: list[str] | None = None) -> int:
     cal = sub.add_parser("calibrate", help="compare the judge with your hand scores")
     cal.add_argument("--config", default="config.toml")
     cal.add_argument("--hand-scores", default="eval/calibration/hand_scores.json")
+    ex = sub.add_parser("explain", help="show how a claim in a summary traces back to the RFP")
+    ex.add_argument("run", help="run folder")
+    ex.add_argument("claim_id", help="e.g. FR-03, C-02 or R-01")
     args = parser.parse_args(argv)
 
+    if args.command == "explain":
+        from eval.data import load_summary
+        from rfp_agent.traceability import explain
+
+        print(explain(load_summary(args.run), args.claim_id))
+        return 0
     if args.command == "eval":
         from eval.harness import run_harness
 

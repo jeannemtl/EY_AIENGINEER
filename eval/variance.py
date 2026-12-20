@@ -50,7 +50,7 @@ def run_trials(n: int, run_once: Callable[[], Summary]) -> tuple[list[Summary], 
     return summaries, errors
 
 
-METRICS = ("recall", "precision_grounded", "precision_vs_ground_truth", "judge_mean", "extracted")
+METRICS = ("recall", "precision_grounded", "precision_vs_ground_truth", "traceable_share", "judge_mean", "extracted")
 
 
 def summarise_trials(label: str, scores: list[dict[str, Any]], errors: list[str],

@@ -6,6 +6,8 @@
 - precision (vs ground truth): share of extracted requirements matched to a ground-truth
   item. Stricter: a real but unlisted requirement counts against it, so read the two
   precisions together.
+- traceable share (step 24): share of requirements, components and risks whose chain
+  back to an RFP anchor is intact.
 - schema validity: the summary parsed against the contracts (always true for a summary
   that loads; across repeated runs, step 21 reports the share of runs that produced one).
 LLM-as-judge quality scores are added in step 20a.
@@ -21,6 +23,7 @@ from rfp_agent.grounding import check_grounding
 from rfp_agent.loader import load_rfp
 from rfp_agent.merge import Summary
 from rfp_agent.sections import parse_sections
+from rfp_agent.traceability import check as traceability_check
 
 
 def score_summary(
@@ -36,7 +39,8 @@ def score_summary(
     truth = {r.id: r.statement for r in gt.requirements}
     matches = match_requirements(extracted, truth, embed, match_threshold, borderline_threshold, judge)
 
-    grounding = check_grounding(reqs, parse_sections(load_rfp(gt.rfp)))
+    index = parse_sections(load_rfp(gt.rfp))
+    grounding = check_grounding(reqs, index)
     ungrounded = set(grounding.ungrounded_ids)
     n_ext, n_gt = len(extracted), len(truth)
     matched_truth = {m.truth_id for m in matches}
@@ -56,6 +60,7 @@ def score_summary(
         "recall_by_category": by_category,
         "precision_grounded": round(sum(i not in ungrounded for i in extracted) / n_ext, 3) if n_ext else 0.0,
         "precision_vs_ground_truth": round(len(matches) / n_ext, 3) if n_ext else 0.0,
+        "traceable_share": traceability_check(summary, index)["traceable_share"],
         "matched_by_judge": sum(m.decided_by == "judge" for m in matches),
         "missed": sorted(set(truth) - matched_truth),
         "unmatched_extracted": sorted(set(extracted) - {m.extracted_id for m in matches}),
