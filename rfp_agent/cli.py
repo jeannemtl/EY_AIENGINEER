@@ -1,4 +1,4 @@
-"""Command line entry point: `rfp-agent run` (or `python -m rfp_agent run`)."""
+"""Command line entry point: `rfp-agent run` / `rfp-agent trace` (or `python -m rfp_agent ...`)."""
 
 from __future__ import annotations
 
@@ -19,7 +19,15 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--config", default="config.toml")
     run.add_argument("--input", help="RFP file (default: paths.input in the config)")
     run.add_argument("--debug", action="store_true", help="also save full prompts and responses (messages.jsonl)")
+    tr = sub.add_parser("trace", help="token, latency and cost tables from one or more runs")
+    tr.add_argument("runs", nargs="+", help="run folders or trace.jsonl files")
     args = parser.parse_args(argv)
+
+    if args.command == "trace":
+        from eval.trace_stats import aggregate_paths, to_markdown
+
+        print(to_markdown(aggregate_paths(args.runs)))
+        return 0
 
     cfg = load_config(args.config)
     if args.debug:
