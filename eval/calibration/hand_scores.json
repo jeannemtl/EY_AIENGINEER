@@ -1,0 +1,4 @@
+{
+  "_how_to": "After a few pipeline runs, read 3-5 summary.md files and score each with the rubric in prompts/judge.md (1-5 per dimension), before looking at the judge's scores. Add one entry per summary: {\"summary\": \"outputs/runs/<run_id>/summary.json\", \"scores\": {\"grounding\": 4, \"completeness\": 3, \"approach_fit\": 4, \"risk_quality\": 3, \"clarity\": 4}}. Then run the calibration (see README).",
+  "entries": []
+}
