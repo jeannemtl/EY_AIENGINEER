@@ -100,3 +100,45 @@ def test_bad_tool_call_is_fed_back_and_loop_continues(tmp_path):
     assert "missing required argument" in client.requests[1]["messages"][-1]["content"]
     tool_rows = [row for row in read_trace(trace) if row["type"] == "tool_call"]
     assert tool_rows[0]["ok"] is False
+
+
+class _FormatFlakyClient:
+    """Fails schema-constrained calls with a server error; optionally fails JSON mode too."""
+
+    def __init__(self, fail_json=False):
+        self.model, self.fail_json, self.formats = "m", fail_json, []
+
+    def chat(self, messages, tools=None, format=None):
+        from rfp_agent.llm import LLMError
+        self.formats.append(format)
+        if isinstance(format, dict) or (format == "json" and self.fail_json):
+            raise LLMError("Ollama /api/chat returned HTTP 500: failed to load model vocabulary required for format")
+        return LLMResponse(content='{"answer": "done"}' if format == "json" else "prose answer")
+
+
+def test_constrained_call_falls_back_to_json_mode(tmp_path):
+    client = _FormatFlakyClient()
+    tracer = Tracer(tmp_path / "t.jsonl", run_id="r", model="m")
+    agent = Agent(AgentSpec("architecte", "sys", "v1", ToolRegistry(), SCHEMA), client, tracer, LoopConfig())
+    r = agent.run("Design", force_final=True)
+    assert json.loads(r.content) == {"answer": "done"}
+    assert client.formats == [SCHEMA, "json"]
+    events = [row for row in read_trace(tmp_path / "t.jsonl") if row["type"] == "event"]
+    assert [(e["event"], e["failed_format"]) for e in events] == [("format_fallback", "schema")]
+
+
+def test_constrained_call_gives_up_without_crashing(tmp_path):
+    client = _FormatFlakyClient(fail_json=True)
+    tracer = Tracer(tmp_path / "t.jsonl", run_id="r", model="m")
+    agent = Agent(AgentSpec("architecte", "sys", "v1", ToolRegistry(), SCHEMA), client, tracer, LoopConfig())
+    r = agent.run("Design", force_final=True)
+    assert r.content == ""  # the stage will see invalid JSON and retry
+    events = [e for e in read_trace(tmp_path / "t.jsonl") if e["type"] == "event"]
+    assert [(e["event"], e["failed_format"]) for e in events] == [("format_fallback", "schema"), ("format_fallback", "json")]
+    assert client.formats == [SCHEMA, "json"]  # no extra re-ask after giving up
+
+
+def test_force_final_skips_tools(tmp_path):
+    agent, client, _ = _agent(tmp_path, [FINAL], [])
+    agent.run("Fix your JSON", force_final=True)
+    assert client.requests[0]["tools"] is None and client.requests[0]["format"] == SCHEMA

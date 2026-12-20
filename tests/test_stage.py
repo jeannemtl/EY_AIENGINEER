@@ -63,3 +63,25 @@ def test_parse_json_tolerates_fences_and_surrounding_text():
     assert parse_json('Here you go: {"a": 1} hope that helps') == {"a": 1}
     with pytest.raises(json.JSONDecodeError):
         parse_json("no json here")
+
+
+def _tool_setup(tmp_path, contents):
+    from rfp_agent.tools import Tool, ToolRegistry
+    client = ScriptedClient([LLMResponse(content=c) for c in contents])
+    tracer = Tracer(tmp_path / "t.jsonl", run_id="r", model="m")
+    tools = ToolRegistry([Tool("noop", "No-op.", {"type": "object", "properties": {}}, lambda: "ok")])
+    agent = Agent(AgentSpec("architecte", "sys", "v1", tools, Answer.model_json_schema()), client, tracer, LoopConfig())
+    return agent, client
+
+
+def test_schema_retry_is_constrained_and_tool_free(tmp_path):
+    agent, client = _tool_setup(tmp_path, ['{"components": 3}', '{"count": 3}'])  # wrong key, as observed
+    run_stage(agent, "go", Answer, max_retries=2)
+    assert client.requests[0]["tools"] is not None and client.requests[0]["format"] is None
+    assert client.requests[1]["tools"] is None and client.requests[1]["format"] == Answer.model_json_schema()
+
+
+def test_check_retry_keeps_tools(tmp_path):
+    agent, client = _tool_setup(tmp_path, ['{"count": 1}', '{"count": 2}'])
+    run_stage(agent, "go", Answer, max_retries=2, check=lambda a: None if a.count > 1 else "too low")
+    assert client.requests[1]["tools"] is not None

@@ -6,6 +6,9 @@
      step 9a anchor check);
   4. on failure, send the error back to the same agent in the same conversation and try
      again, up to max_retries times. Each retry is traced as a validation_retry event.
+     Retries for invalid JSON or schema errors are a single schema-constrained turn with no
+     tools, so wrong keys and prose answers cannot recur; retries for the extra check keep
+     the tools.
 
 If the output never passes the schema, the stage fails (StageFailed) and the pipeline
 stops: nothing downstream can work without a valid contract. If it passes the schema
@@ -90,5 +93,7 @@ def run_stage(
             tracer.event(agent=name, event="stage_failed", attempts=attempt, problem=problem)
             raise StageFailed(f"{name}: no valid output after {attempt} attempts ({problem})")
         tracer.event(agent=name, event="validation_retry", attempt=attempt, problem=problem)
-        result = agent.run(feedback, history=result.messages)
+        # Shape problems only need the answer rewritten: one schema-constrained turn, no tools.
+        # Check failures (e.g. ungrounded anchors) keep the tools, which they may need to fix.
+        result = agent.run(feedback, history=result.messages, force_final=problem in ("invalid_json", "schema"))
     raise AssertionError("unreachable")

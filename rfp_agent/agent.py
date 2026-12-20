@@ -23,6 +23,10 @@ the answer again with the schema enforced (constrained decoding). Schema enforce
 is not used while tools are on offer, because constraining the output to the schema
 would stop the model from calling tools at all.
 
+If a schema-constrained call fails on the server side, the loop falls back to plain JSON
+mode, then gives up on constraining and returns what it has, so the stage's normal retry
+takes over instead of the whole run crashing. Each fallback is traced.
+
 Validating the final JSON against the Pydantic contract happens in the stage runner
 (step 10), not here: the loop's job ends at "the agent produced an answer".
 """
@@ -34,7 +38,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from rfp_agent.config import LoopConfig
-from rfp_agent.llm import LLMClient, LLMResponse
+from rfp_agent.llm import LLMClient, LLMError, LLMResponse
 from rfp_agent.tools import ToolRegistry
 from rfp_agent.trace import Stopwatch, Tracer
 
@@ -93,8 +97,21 @@ class Agent:
         )
         return resp
 
-    def run(self, user_message: str, history: list[dict[str, Any]] | None = None) -> AgentResult:
-        """Run the loop. `history` lets a stage retry continue the same conversation with feedback."""
+    def _call_constrained(self, messages, iteration: int, fmt) -> LLMResponse | None:
+        """A no-tools call with the output constrained to `fmt`, degrading gracefully if the server fails."""
+        for attempt_fmt in (fmt, "json"):
+            try:
+                return self._call(messages, iteration, tools=None, fmt=attempt_fmt)
+            except LLMError as e:
+                self.tracer.event(agent=self.spec.name, event="format_fallback",
+                                  failed_format="schema" if attempt_fmt is fmt else "json", error=str(e)[:200])
+        return None
+
+    def run(self, user_message: str, history: list[dict[str, Any]] | None = None,
+            force_final: bool = False) -> AgentResult:
+        """Run the loop. `history` lets a stage retry continue the same conversation with feedback.
+        `force_final` skips tools and answers in one schema-constrained turn (used for retries that
+        only need the output reshaped, such as invalid JSON or schema errors)."""
         messages = history or [{"role": "system", "content": self.spec.system_prompt}]
         messages.append({"role": "user", "content": user_message})
 
@@ -105,21 +122,24 @@ class Agent:
         stop_reason = "final"
         content = ""
         iteration = 0
+        constrained_failed = False
 
         while iteration < self.loop.max_iterations:
             iteration += 1
             last_turn = iteration == self.loop.max_iterations
-            offer_tools = tools_on and not last_turn and tool_calls_used < self.loop.max_tool_calls
+            offer_tools = tools_on and not force_final and not last_turn and tool_calls_used < self.loop.max_tool_calls
             if tools_on and last_turn and stop_reason == "final":
                 stop_reason = "max_iterations"
                 self.tracer.event(agent=self.spec.name, event="loop_cutoff", reason="max_iterations",
                                   iteration=iteration, tool_calls=tool_calls_used)
-            resp = self._call(
-                messages,
-                iteration,
-                tools=self.spec.tools.declarations() if offer_tools else None,
-                fmt=None if offer_tools else self.spec.output_schema,
-            )
+            if offer_tools or self.spec.output_schema is None:
+                resp = self._call(messages, iteration,
+                                  tools=self.spec.tools.declarations() if offer_tools else None, fmt=None)
+            else:
+                resp = self._call_constrained(messages, iteration, self.spec.output_schema)
+                if resp is None:  # server could not constrain; let the stage retry
+                    content, constrained_failed = "", True
+                    break
             in_tok += resp.input_tokens
             out_tok += resp.output_tokens
             messages.append(resp.as_message())
@@ -155,14 +175,15 @@ class Agent:
                 messages.append({"role": "tool", "tool_name": call.name, "content": result.content})
 
         # Final answer given in prose rather than JSON: one constrained re-ask.
-        if self.spec.output_schema is not None and not _is_json(content):
+        if self.spec.output_schema is not None and not _is_json(content) and not constrained_failed:
             self.tracer.event(agent=self.spec.name, event="format_enforced", iteration=iteration + 1)
             messages.append({"role": "user", "content": REFORMAT_NOTE})
             iteration += 1
-            resp = self._call(messages, iteration, tools=None, fmt=self.spec.output_schema)
-            in_tok += resp.input_tokens
-            out_tok += resp.output_tokens
-            messages.append(resp.as_message())
-            content = resp.content
+            resp = self._call_constrained(messages, iteration, self.spec.output_schema)
+            if resp is not None:
+                in_tok += resp.input_tokens
+                out_tok += resp.output_tokens
+                messages.append(resp.as_message())
+                content = resp.content
 
         return AgentResult(content, stop_reason, iteration, tool_calls_used, in_tok, out_tok, messages)

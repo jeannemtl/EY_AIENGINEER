@@ -62,7 +62,10 @@ class LLMClient(Protocol):
 class OllamaClient:
     """Minimal Ollama /api/chat client (non-streaming)."""
 
-    TRANSPORT_RETRIES = 2  # connection resets and 5xx only; model mistakes are handled by the loop
+    # Connection resets and 5xx only; model mistakes are handled by the loop. The waits are
+    # long enough for a transient server wedge to clear (observed: Ollama intermittently
+    # returning 500 "failed to load model vocabulary required for format").
+    BACKOFF_S: tuple[float, ...] = (2.0, 5.0, 10.0)
 
     def __init__(self, cfg: ModelConfig, model: str | None = None, temperature: float | None = None):
         self.cfg = cfg
@@ -75,7 +78,8 @@ class OllamaClient:
         url = self.cfg.base_url.rstrip("/") + path
         data = json.dumps(payload).encode("utf-8")
         last_err: Exception | None = None
-        for attempt in range(self.TRANSPORT_RETRIES + 1):
+        waits = list(self.BACKOFF_S) + [None]
+        for wait in waits:
             req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=self.cfg.timeout_s) as resp:
@@ -87,7 +91,8 @@ class OllamaClient:
                 last_err = LLMError(f"Ollama {path} returned HTTP {e.code}: {body}")
             except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
                 last_err = LLMError(f"Cannot reach Ollama at {url}: {e}. Is `ollama serve` running?")
-            time.sleep(0.5 * (2**attempt))
+            if wait is not None:
+                time.sleep(wait)
         raise last_err  # type: ignore[misc]
 
     # -- chat --------------------------------------------------------------------

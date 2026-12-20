@@ -77,3 +77,10 @@ def test_every_prompt_file_is_documented_in_notes():
     for p in Path("prompts").glob("*.md"):
         if p.name != "NOTES.md":
             assert f"## {p.name}" in notes, f"{p.name} missing from prompts/NOTES.md"
+
+
+def test_prompts_scope_out_proposal_deliverables():
+    from pathlib import Path
+    assert "not requirements of the solution" in Path("prompts/extracteur.md").read_text()
+    arch = Path("prompts/architecte.md").read_text()
+    assert "small" in arch and "not one component per document" in arch

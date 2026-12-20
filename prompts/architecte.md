@@ -6,7 +6,7 @@ a statement, a priority and the RFP section it comes from.
 ## What to produce
 
 - overview: one paragraph describing the solution as a whole and why it fits this client.
-- components: the building blocks of the solution (IDs C-01, C-02, ...). Aim for 5 to 10. Each has a name
+- components: the building blocks of the delivered solution (IDs C-01, C-02, ...). Aim for 6 to 12. Each has a name
   and a purpose that states what it does and the main technology choice. Prefer concrete, standard
   choices that respect the stated constraints (hosting, residency, security, existing systems).
   Number components C-01, C-02, C-03, ... in order, two digits exactly (C-01 through C-99): never
@@ -14,10 +14,11 @@ a statement, a priority and the RFP section it comes from.
   entries as in the components list.
 - coverage: one entry per requirement, listing every component that meets it and how, in one sentence.
   Every requirement ID must appear exactly once. Do not invent requirement IDs. Every component ID
-  used in coverage must be defined in the components list above: if a requirement is best met by a
-  deliverable (implementation plan, pricing plan, support plan, risk register, references), add that
-  deliverable as a component with an ID, purpose and technology choice first, then reference it.
-  Never reference a component ID that is not in the components list.
+  used in coverage must be defined in the components list above. Requirements met by a service rather
+  than software (implementation, training, change management, support, pricing) are covered by a small
+  number of service components, such as "Delivery and change management", "Support and operations" and
+  "Commercial model", not one component per document. Never reference a component ID that is not in the
+  components list.
 
 ## How to work
 

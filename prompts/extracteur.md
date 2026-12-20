@@ -14,6 +14,10 @@ You receive the RFP split into numbered sections, each shown as "[section_id] Ti
 
 One requirement per obligation. If a sentence holds two obligations, write two requirements.
 
+Rules about the proposal document itself (page limits, format, what the response must include, references,
+CVs of key personnel) are not requirements of the solution: do not extract them. Commercial, delivery and
+support obligations about the solution itself (pricing model, timeline, training, support hours) are.
+
 ## Rules for every item
 
 - source_section: the ID of the section the item comes from, exactly as shown in brackets.

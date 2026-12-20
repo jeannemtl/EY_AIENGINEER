@@ -84,7 +84,7 @@ def test_client_error_is_not_retried(server):
 
 def test_unreachable_server_gives_actionable_error():
     c = OllamaClient(ModelConfig(base_url="http://127.0.0.1:9", timeout_s=1))
-    c.TRANSPORT_RETRIES = 0
+    c.BACKOFF_S = ()
     with pytest.raises(LLMError, match="ollama serve"):
         c.chat([{"role": "user", "content": "hi"}])
 
@@ -96,3 +96,26 @@ def test_scripted_client_replays_and_records():
     assert len(c.requests) == 2
     with pytest.raises(LLMError):
         c.chat([])
+
+
+def test_server_error_is_retried_with_backoff_then_succeeds(server):
+    calls = {"n": 0}
+    original = _FakeOllama.do_POST
+
+    def flaky(self):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            self.rfile.read(int(self.headers["Content-Length"]))
+            self._send(500, {"error": "failed to load model vocabulary required for format"})
+        else:
+            original(self)
+
+    _FakeOllama.do_POST = flaky
+    try:
+        _FakeOllama.reply = {"message": {"role": "assistant", "content": "ok"}}
+        c = _client(server)
+        c.BACKOFF_S = (0.0, 0.0, 0.0)
+        assert c.chat([{"role": "user", "content": "hi"}], format={"type": "object"}).content == "ok"
+        assert calls["n"] == 2
+    finally:
+        _FakeOllama.do_POST = original

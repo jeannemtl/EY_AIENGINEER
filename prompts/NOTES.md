@@ -42,14 +42,20 @@ can be tied to the exact prompt text that produced it.
   useful output rather than complaints.
 - Warnings from the missed-obligation check come with an explicit rule for ignoring
   them (rules about the proposal document itself), so the agent doesn't pad the list.
+- Proposal-document rules (page limits, references, CVs) are explicitly out of scope,
+  while commercial, delivery and support obligations about the solution stay in.
 
 ## architecte.md
 
 - Receives requirements as JSON, not prose, so IDs stay exact for the coverage mapping.
 - "Every requirement ID exactly once" plus `find_uncovered_requirements` replaces
   hoping for completeness with checking it.
-- Asks for 5 to 10 components and "concrete, standard choices that respect the stated
+- Asks for 6 to 12 components and "concrete, standard choices that respect the stated
   constraints", steering away from both one-box and buzzword architectures.
+- Pins the ID format (C- plus two digits, identical strings in coverage) and forbids
+  referencing undefined components; service-type requirements (training, support,
+  pricing) go to a few service components rather than one per document. All three came
+  from failures in the first real runs (see the change log).
 - In a revision round it gets the blocking gaps, its previous approach and the
   instruction to "keep what works", so revisions fix the gap rather than start over.
 
@@ -93,3 +99,6 @@ Record prompt changes here with the version before and after and what the eval s
 
 | Date | Prompt | Old version | New version | Why | Effect in the eval |
 |---|---|---|---|---|---|
+| 2026-12-20 | architecte | ca8a7e7da4 | 517dbc4df3 | qwen3:8b padded component IDs inconsistently (C-010 vs C-10), failing every retry | ID format pinned; code also normalises IDs |
+| 2026-12-20 | architecte | 517dbc4df3 | a4c23beb66 | Coverage referenced components it never defined | Phantom references gone; components grew to 17 |
+| 2026-12-20 | architecte, extracteur | a4c23beb66, 83b36912e5 | e56783c886, 9026e0de83 | Proposal deliverables (pricing plan, references, CVs) extracted as requirements and designed as components | To measure in the next eval run |
