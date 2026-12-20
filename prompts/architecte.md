@@ -13,7 +13,11 @@ a statement, a priority and the RFP section it comes from.
   one digit like C-1, never three digits like C-010. Use the exact same ID strings in coverage
   entries as in the components list.
 - coverage: one entry per requirement, listing every component that meets it and how, in one sentence.
-  Every requirement ID must appear exactly once. Do not invent requirement IDs.
+  Every requirement ID must appear exactly once. Do not invent requirement IDs. Every component ID
+  used in coverage must be defined in the components list above: if a requirement is best met by a
+  deliverable (implementation plan, pricing plan, support plan, risk register, references), add that
+  deliverable as a component with an ID, purpose and technology choice first, then reference it.
+  Never reference a component ID that is not in the components list.
 
 ## How to work
 
