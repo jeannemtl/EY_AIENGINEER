@@ -1,0 +1,44 @@
+# Single source of run settings (plan step 26). Every run records the values it used
+# in its trace, so results stay comparable across configurations.
+
+[model]
+provider = "ollama"
+name = "qwen3:8b"                 # generator for all three agents; supports tool calling
+base_url = "http://localhost:11434"
+temperature = 0.0                 # deterministic as far as the backend allows
+seed = 42
+num_ctx = 16384                   # Ollama's default context is small; long RFPs would be cut off silently
+timeout_s = 300
+think = false                     # turn off qwen3's thinking tokens: faster and cheaper, we want JSON
+
+[judge]
+name = "llama3.1:8b"              # a different model family from the generator, to limit self-preference bias (step 20a)
+temperature = 0.0
+
+[embeddings]
+name = "nomic-embed-text"         # used by the eval's requirement matcher (step 20)
+
+[loop]
+max_iterations = 8                # LLM turns per agent before the loop is cut off (step 8)
+max_tool_calls = 12               # tool executions per agent before the loop is cut off (step 8)
+tools_enabled = true              # false = "pipeline without tools" baseline (step 21a)
+
+[validation]
+max_retries = 2                   # schema / anchor-check retries per stage (steps 9a, 10, 13)
+
+[revision]
+max_rounds = 1                    # Critique -> Architecte revision rounds (step 15a)
+
+[pricing]
+# USD per million tokens. Local Ollama is free, so 0 by default. Set a hosted model's
+# list price here to report a shadow cost for the same run.
+input_per_mtok = 0.0
+output_per_mtok = 0.0
+
+[paths]
+input = "inputs/rfp_brief.md"
+outputs = "outputs"
+prompts = "prompts"
+
+[trace]
+debug = false                     # true also writes full messages to messages.jsonl (step 3)
