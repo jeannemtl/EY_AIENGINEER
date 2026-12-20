@@ -69,3 +69,11 @@ def test_extracteur_end_to_end_drops_items_still_ungrounded(tmp_path):
     events = [r["event"] for r in read_trace(tmp_path / "t.jsonl") if r["type"] == "event"]
     assert events == ["validation_retry", "stage_unresolved", "dropped_ungrounded", "stage_done"]
     assert build_extracteur(client, tracer, cfg, INDEX).spec.prompt_version == load_prompt("extracteur")[1]
+
+
+def test_every_prompt_file_is_documented_in_notes():
+    from pathlib import Path
+    notes = Path("prompts/NOTES.md").read_text()
+    for p in Path("prompts").glob("*.md"):
+        if p.name != "NOTES.md":
+            assert f"## {p.name}" in notes, f"{p.name} missing from prompts/NOTES.md"
