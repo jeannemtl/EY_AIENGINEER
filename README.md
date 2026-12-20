@@ -1,8 +1,178 @@
 # EY_AIENGINEER: RFP agent
 
 An agentic workflow that reads an RFP brief and produces a structured solution summary
-(requirements, approach, risks), with an offline evaluation harness and trace-based
-observability (tokens, latency, cost).
+(**requirements, approach, risks**), with an offline evaluation harness and trace-based
+observability (tokens, latency, cost). Runs fully locally on [Ollama](https://ollama.com).
 
-Built step by step from the declarative architecture plan; each commit implements one plan step.
-The full README arrives in step 27.
+## How it works
+
+```
+inputs/rfp_brief.md
+      │  load + split into numbered sections (index held in memory)
+      ▼
+┌──────────────┐  requirements   ┌──────────────┐  approach   ┌──────────────┐
+│  Extracteur  │ ──────────────▶ │  Architecte  │ ──────────▶ │   Critique   │
+│ search_rfp   │   (validated    │ lookup_sect. │ (validated  │ check_cover. │
+│ lookup_sect. │    + anchors    │ search_rfp   │  + full     │ validate_    │
+│ validate_req.│    checked)     │ find_uncov.  │  coverage)  │   risks ...  │
+└──────────────┘                 └──────────────┘ ◀────────── └──────────────┘
+                                        one revision round if blocking gaps
+                                                      │
+                     merge (plain Python) ◀───────────┘
+                           ▼
+        outputs/runs/<run_id>/ summary.json · summary.md · trace.jsonl · config.json
+```
+
+- **One hand-written agent loop**, used three times with different prompts, tools and
+  output schemas (`rfp_agent/agent.py`). The model decides when to call tools; the loop
+  runs them and stops at a final answer or a cap (iterations, tool calls, repeated calls).
+- **Validated JSON contracts** between agents (`rfp_agent/schemas.py`). A failure is fed
+  back to the same agent for a bounded retry of that stage only (`rfp_agent/stage.py`).
+- **Grounding in plain Python**: every requirement quotes its RFP section word for word,
+  checked by code (`rfp_agent/grounding.py`); RFP sentences with "must/shall/should"
+  that nothing covers are flagged back to the Extracteur.
+- **Critic loop**: the Critique's blocking gaps send the approach back to the Architecte
+  once (`rfp_agent/pipeline.py`).
+- **Traceability**: every requirement, component and risk chains back to an RFP quote
+  (`rfp-agent explain`).
+- **Trace**: every LLM call, tool call and control decision is one line in `trace.jsonl`.
+
+## How to run
+
+Requirements: Python 3.11+, and about 8 GB of free memory for an 8B model.
+
+**1. Install Ollama**, which runs the models locally: download it from
+[ollama.com/download](https://ollama.com/download) and open it. It runs in the background
+(or start it with `ollama serve`).
+
+**2. Download the three models** (about 10 GB in total): the generator, a judge from a
+different model family, and an embedding model for the evaluation.
+
+```bash
+ollama pull qwen3:8b
+ollama pull llama3.1:8b
+ollama pull nomic-embed-text
+```
+
+**3. Get the code and install it** with the exact pinned versions:
+
+```bash
+git clone https://github.com/jeannemtl/EY_AIENGINEER.git
+cd EY_AIENGINEER
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.lock
+pip install -e . --no-deps
+pytest -q                          # all tests pass; no model needed
+```
+
+**4. Run the agents once on the RFP** (a few minutes on a laptop):
+
+```bash
+rfp-agent run                                   # uses inputs/rfp_brief.md
+rfp-agent run --input inputs/other.md --debug   # another RFP, saving full prompts and responses
+```
+
+It prints the run folder at the end. Open `outputs/runs/<run_id>/summary.md` to read the result.
+
+**5. Look inside the run:**
+
+```bash
+rfp-agent trace outputs/runs/<run_id>          # tokens, latency, cost per agent and tool
+rfp-agent explain outputs/runs/<run_id> R-01   # how a risk traces back to the RFP
+```
+
+**6. Run the evaluation**, small first:
+
+```bash
+rfp-agent eval --configs full --runs 1 --no-judge   # quick check
+rfp-agent eval --runs 3                              # full comparison: 3 configurations x 3 runs
+```
+
+The report is written to `eval/results/<timestamp>/report.md`.
+
+If a run fails, rerun it with `--debug`: `messages.jsonl` in the run folder then holds
+every prompt and response, and `trace.jsonl` shows where it stopped.
+
+Each run writes `outputs/runs/<run_id>/`:
+
+| File | What it is |
+|---|---|
+| `summary.json` | the structured solution summary (the real output) |
+| `summary.md` | the same, readable: requirements, coverage table, ranked risks, client questions |
+| `trace.jsonl` | one line per LLM call, tool call and event |
+| `config.json` | the exact settings used |
+| `messages.jsonl` | full prompts and responses (`--debug` only) |
+
+## Observability
+
+```bash
+rfp-agent trace outputs/runs/<run_id>       # tokens, latency p50/p95, cost per agent and tool
+rfp-agent explain outputs/runs/<run_id> R-01  # how a claim traces back to the RFP
+```
+
+Cost is $0 on local Ollama; set a hosted model's price in `[pricing]` to report a shadow cost.
+
+## Evaluation
+
+```bash
+rfp-agent eval --runs 3            # full pipeline vs no-tools vs single-prompt baselines
+rfp-agent eval --configs full --no-judge --runs 1   # quick check
+rfp-agent calibrate                # judge vs your hand scores (fill eval/calibration/hand_scores.json first)
+```
+
+The harness writes `eval/results/<timestamp>/report.md` and `results.json`:
+
+- **recall** against a hand-built ground truth (`eval/ground_truth.json`, 44 requirements),
+  matched by embedding similarity with an LLM tie-break for borderline pairs, one to one;
+- **precision**, both grounded (quote found in the RFP) and against the ground truth;
+- **LLM-as-judge** scores on a fixed rubric (`prompts/judge.md`), from a different model
+  family, calibrated against hand scores;
+- **variance** across repeat runs, in scores and in requirement overlap between runs;
+- **baselines**: the same pipeline without tools, and a single prompt with no agents;
+- **traceable share**, schema-validity rate, and the token/latency/cost tables per configuration.
+
+To evaluate another RFP, write its answer key (same format, naming the RFP in `"rfp"`)
+and run `rfp-agent eval --ground-truth eval/ground_truth_<name>.json`.
+
+## Configuration
+
+Everything tunable is in `config.toml`: models, temperature, seed, `num_ctx`, loop caps,
+retry limit, revision rounds, matching thresholds, pricing, debug. Unknown keys are
+rejected so a typo can't silently fall back to a default.
+
+## Tests
+
+```bash
+pytest -q
+```
+
+Every layer is tested on its own: section parsing, trace, config, tool registry, Ollama
+client (against a fake local server), agent loop and caps, schemas, grounding, stage
+retries, each agent, revision round, merge, metrics, judge, variance, baselines, trace
+tables, harness and traceability. Agents are tested with a scripted fake model, so the
+suite needs no LLM and runs in a few seconds.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| `rfp_agent/` | the app: loader, sections, trace, config, llm, tools, agent, stage, schemas, grounding, the three agents, pipeline, merge, traceability, cli |
+| `prompts/` | the agents' and judge's prompts, plus [`NOTES.md`](prompts/NOTES.md) on why they work |
+| `eval/` | ground truth, matching, metrics, judge and calibration, variance, baselines, trace tables, harness |
+| `inputs/` | the RFP brief (synthetic, see ASSUMPTIONS.md) |
+| `tests/` | unit and end-to-end tests |
+| `DECISIONS.md` | trade-offs, failure modes and fixes |
+| `ASSUMPTIONS.md` | assumptions about the input, model and ground truth |
+| `TIME_LOG.md` | roughly how long each part took |
+
+## Brief deliverables
+
+| Deliverable | Where |
+|---|---|
+| Working app (code + README) | `rfp_agent/`, this file |
+| Prompt assets with notes | `prompts/`, `prompts/NOTES.md` |
+| Evaluation harness with sample results | `eval/`, `rfp-agent eval`, `eval/results/` |
+| Observability | `trace.jsonl`, `rfp-agent trace` |
+| DECISIONS.md | `DECISIONS.md` |
+| Demo | see `DEMO.md` |
