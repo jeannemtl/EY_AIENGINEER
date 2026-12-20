@@ -1,0 +1,390 @@
+{
+  "_note": "Hand-built ground truth for inputs/rfp_brief.md. Covers solution requirements only; section 8 (proposal format) is excluded on purpose. Review and edit by hand: the evaluation is only as good as this list.",
+  "rfp": "inputs/rfp_brief.md",
+  "requirements": [
+    {
+      "id": "GT-F01",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "2.1",
+      "statement": "Reduce median time from first notice of loss to claim registration to under 4 business hours.",
+      "anchor": "reduce the median time from first notice of loss to claim registration to under 4 business hours"
+    },
+    {
+      "id": "GT-F02",
+      "category": "functional",
+      "priority": "should",
+      "source_section": "2.1",
+      "statement": "Reduce data-entry errors at registration by at least 50% within six months of go-live.",
+      "anchor": "reduce data-entry errors at registration by at least 50% within six months of go-live"
+    },
+    {
+      "id": "GT-F03",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "2.2",
+      "statement": "Propose measurable KPIs for accuracy, throughput and agent adoption, with a before/after measurement method.",
+      "anchor": "propose measurable KPIs for accuracy, throughput and agent adoption"
+    },
+    {
+      "id": "GT-F04",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.1",
+      "statement": "Accept claim submissions from email, the customer web portal, scanned fax and scanned post.",
+      "anchor": "accept claim submissions from email, the customer web portal, scanned fax and scanned post"
+    },
+    {
+      "id": "GT-F05",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.1",
+      "statement": "Support PDF, JPEG, PNG, TIFF and Microsoft Word formats.",
+      "anchor": "Supported formats must include PDF, JPEG, PNG, TIFF and Microsoft Word"
+    },
+    {
+      "id": "GT-F06",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.1",
+      "statement": "Handle multi-document submissions where one claim has several attachments.",
+      "anchor": "handle multi-document submissions"
+    },
+    {
+      "id": "GT-F07",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.2",
+      "statement": "Extract policy number, claimant name, date of loss, loss location, loss type and estimated amount.",
+      "anchor": "extract policy number, claimant name, date of loss, loss location, loss type and estimated amount"
+    },
+    {
+      "id": "GT-F08",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.2",
+      "statement": "Attach a confidence score to each extracted field.",
+      "anchor": "Each extracted field must carry a confidence score"
+    },
+    {
+      "id": "GT-F09",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.2",
+      "statement": "Route fields below a configurable confidence threshold to a human reviewer before registration.",
+      "anchor": "Fields below a configurable confidence threshold must be routed to a human reviewer"
+    },
+    {
+      "id": "GT-F10",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.3",
+      "statement": "Classify each claim by line of business (home, auto, commercial property).",
+      "anchor": "classify each claim by line of business"
+    },
+    {
+      "id": "GT-F11",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.3",
+      "statement": "Classify each claim by complexity.",
+      "anchor": "and by complexity"
+    },
+    {
+      "id": "GT-F12",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.3",
+      "statement": "Route suspected fraud to the Special Investigations Unit queue and never auto-register it.",
+      "anchor": "must be routed to the Special Investigations Unit queue and must never be auto-registered"
+    },
+    {
+      "id": "GT-F13",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "3.4",
+      "statement": "Provide a review interface showing the source document beside extracted fields, with correction and approval.",
+      "anchor": "provide a review interface in which intake agents can see the source document side by side with the extracted fields"
+    },
+    {
+      "id": "GT-F14",
+      "category": "functional",
+      "priority": "should",
+      "source_section": "3.4",
+      "statement": "Capture agent corrections and use them to improve extraction accuracy over time.",
+      "anchor": "Agent corrections should be captured and used to improve extraction accuracy over time"
+    },
+    {
+      "id": "GT-T01",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "3.5",
+      "statement": "Register approved claims in ClaimsCore 7 through its existing SOAP API.",
+      "anchor": "register approved claims in ClaimsCore 7 through its existing SOAP API"
+    },
+    {
+      "id": "GT-T02",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "3.5",
+      "statement": "Look up policy details from the Policy Administration System REST API to validate policy number and coverage dates.",
+      "anchor": "look up policy details from the Policy Administration System through its REST API"
+    },
+    {
+      "id": "GT-T03",
+      "category": "technical",
+      "priority": "may",
+      "source_section": "3.5",
+      "statement": "Integrate with the OpenText document management system (desirable, not mandatory for phase one).",
+      "anchor": "Integration with the document management system (OpenText) is desirable"
+    },
+    {
+      "id": "GT-T04",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.1",
+      "statement": "Store and process all claimant data in Canadian data centres.",
+      "anchor": "All claimant data must be stored and processed in Canadian data centres"
+    },
+    {
+      "id": "GT-T05",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.2",
+      "statement": "Support single sign-on through Microsoft Entra ID.",
+      "anchor": "support single sign-on through Harbourline's Microsoft Entra ID"
+    },
+    {
+      "id": "GT-T06",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.2",
+      "statement": "Encrypt all data in transit and at rest.",
+      "anchor": "All data must be encrypted in transit and at rest"
+    },
+    {
+      "id": "GT-T07",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.2",
+      "statement": "Provide a current SOC 2 Type II report.",
+      "anchor": "The vendor must provide a current SOC 2 Type II report"
+    },
+    {
+      "id": "GT-T08",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.2",
+      "statement": "Log access to claimant personal information and keep it auditable for seven years.",
+      "anchor": "Access to claimant personal information must be logged and auditable for seven years"
+    },
+    {
+      "id": "GT-T09",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.3",
+      "statement": "Process a single-document submission end to end in under 2 minutes at the 95th percentile.",
+      "anchor": "process a single-document submission end to end in under 2 minutes at the 95th percentile"
+    },
+    {
+      "id": "GT-T10",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.3",
+      "statement": "Sustain a peak load of 6,000 submissions per day.",
+      "anchor": "sustain a peak load of 6,000 submissions per day"
+    },
+    {
+      "id": "GT-T11",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.3",
+      "statement": "Achieve at least 99.5% availability during business hours.",
+      "anchor": "Availability during business hours must be at least 99.5%"
+    },
+    {
+      "id": "GT-T12",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.4",
+      "statement": "Explain how model outputs are validated, how fabricated values are kept out of ClaimsCore 7, and how model versions are managed.",
+      "anchor": "explain how model outputs are validated"
+    },
+    {
+      "id": "GT-T13",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "4.4",
+      "statement": "Do not use claimant data to train models shared with other customers.",
+      "anchor": "Claimant data must not be used to train models shared with other customers"
+    },
+    {
+      "id": "GT-T14",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "5",
+      "statement": "Comply with PIPEDA and applicable provincial privacy legislation.",
+      "anchor": "comply with PIPEDA and applicable provincial privacy legislation"
+    },
+    {
+      "id": "GT-F15",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "5",
+      "statement": "Make automated decisions that affect claimants explainable on request.",
+      "anchor": "Automated decisions that affect claimants must be explainable on request"
+    },
+    {
+      "id": "GT-T15",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "5",
+      "statement": "Support Harbourline's annual privacy impact assessment.",
+      "anchor": "support Harbourline's annual privacy impact assessment"
+    },
+    {
+      "id": "GT-F16",
+      "category": "functional",
+      "priority": "should",
+      "source_section": "6.1",
+      "statement": "Deliver a pilot on home claims within 12 weeks of contract signature.",
+      "anchor": "a pilot on home claims within 12 weeks of contract signature"
+    },
+    {
+      "id": "GT-F17",
+      "category": "functional",
+      "priority": "should",
+      "source_section": "6.1",
+      "statement": "Reach full production across all lines of business within 9 months.",
+      "anchor": "full production across all lines of business within 9 months"
+    },
+    {
+      "id": "GT-F18",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "6.1",
+      "statement": "Run the pilot in parallel with the current manual process.",
+      "anchor": "The pilot must run in parallel with the current manual process"
+    },
+    {
+      "id": "GT-F19",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "6.2",
+      "statement": "Provide training for intake agents and supervisors.",
+      "anchor": "provide training for intake agents and supervisors"
+    },
+    {
+      "id": "GT-F20",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "6.2",
+      "statement": "Provide a change-management plan addressing agent concerns about automation.",
+      "anchor": "a change-management plan that addresses agent concerns about automation"
+    },
+    {
+      "id": "GT-T16",
+      "category": "technical",
+      "priority": "must",
+      "source_section": "6.3",
+      "statement": "Provide business-hours support (8:00 to 20:00 Eastern) with 1-hour response for severity-one incidents.",
+      "anchor": "1-hour response time for severity-one incidents"
+    },
+    {
+      "id": "GT-T17",
+      "category": "technical",
+      "priority": "should",
+      "source_section": "6.3",
+      "statement": "Propose after-hours support arrangements.",
+      "anchor": "After-hours support arrangements are to be proposed by the vendor"
+    },
+    {
+      "id": "GT-F21",
+      "category": "functional",
+      "priority": "must",
+      "source_section": "7",
+      "statement": "Price implementation and annual run costs separately, broken down by volume tier.",
+      "anchor": "Pricing must be presented separately for implementation and for annual run costs"
+    },
+    {
+      "id": "GT-F22",
+      "category": "functional",
+      "priority": "should",
+      "source_section": "7",
+      "statement": "Offer a pricing model that scales with claim volume.",
+      "anchor": "prefers a pricing model that scales with claim volume"
+    },
+    {
+      "id": "GT-F23",
+      "category": "functional",
+      "priority": "should",
+      "source_section": "7",
+      "statement": "Keep total cost competitive with the current manual intake cost of about CAD 4.1 million per year.",
+      "anchor": "Total cost should be competitive with the current cost of manual intake"
+    },
+    {
+      "id": "GT-I01",
+      "category": "implicit",
+      "priority": "must",
+      "source_section": "3.1",
+      "statement": "Provide OCR to read scanned fax and post submissions before extraction.",
+      "anchor": "scanned fax and scanned post"
+    },
+    {
+      "id": "GT-I02",
+      "category": "implicit",
+      "priority": "must",
+      "source_section": "1.2",
+      "statement": "Scale elastically to absorb intake peaks of four times the daily average after severe weather.",
+      "anchor": "Intake volume peaks at four times the daily average after severe weather events"
+    },
+    {
+      "id": "GT-I03",
+      "category": "implicit",
+      "priority": "should",
+      "source_section": "6.1",
+      "statement": "Compare pilot results with the manual process to measure KPI improvement before full rollout.",
+      "anchor": "The pilot must run in parallel with the current manual process"
+    },
+    {
+      "id": "GT-I04",
+      "category": "implicit",
+      "priority": "should",
+      "source_section": "3.4",
+      "statement": "Keep an audit trail of agent corrections and approvals to support explainability and audit.",
+      "anchor": "correct any field, and approve the claim for registration"
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "GT-A01",
+      "source_section": "3.3",
+      "description": "Complexity classes are never defined.",
+      "anchor": "and by complexity"
+    },
+    {
+      "id": "GT-A02",
+      "source_section": "3.3",
+      "description": "It is unclear whether Harbourline or the vendor supplies the fraud classification model.",
+      "anchor": "Claims flagged as potentially fraudulent by the classification model"
+    },
+    {
+      "id": "GT-A03",
+      "source_section": "4.3",
+      "description": "'Business hours' for availability is not defined; support hours are 8:00 to 20:00 Eastern.",
+      "anchor": "Availability during business hours must be at least 99.5%"
+    },
+    {
+      "id": "GT-A04",
+      "source_section": "2.1",
+      "description": "The baseline and measurement method for data-entry errors is not given.",
+      "anchor": "reduce data-entry errors at registration by at least 50%"
+    },
+    {
+      "id": "GT-A05",
+      "source_section": "4.1",
+      "description": "The preferred deployment model (Azure tenancy or vendor SaaS) is left open.",
+      "anchor": "may be deployed on Harbourline's Azure tenancy or as a vendor-managed SaaS"
+    }
+  ]
+}
