@@ -4,6 +4,8 @@ An agentic workflow that reads an RFP brief and produces a structured solution s
 (**requirements, approach, risks**), with an offline evaluation harness and trace-based
 observability (tokens, latency, cost). Runs fully locally on [Ollama](https://ollama.com).
 
+**Demo (5 min):** [RFP Agent code walkthrough on YouTube](https://www.youtube.com/watch?v=8TPF6oQCFcg)
+
 ## How it works
 
 ```mermaid
