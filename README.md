@@ -178,7 +178,7 @@ suite needs no LLM and runs in a few seconds.
 | `tests/` | unit and end-to-end tests |
 | [DECISIONS.md](DECISIONS.md) | trade-offs, failure modes and fixes |
 | [ASSUMPTIONS.md](ASSUMPTIONS.md) | assumptions about the input, model and ground truth |
-| `TIME_LOG.md` | roughly how long each part took |
+| [TIME_LOG.md](TIME_LOG.md) | roughly how long each part took |
 
 ## Brief deliverables
 
