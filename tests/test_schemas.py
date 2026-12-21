@@ -51,3 +51,15 @@ def test_json_schema_is_available_for_constrained_decoding():
     schema = Requirements.model_json_schema()
     assert set(schema["required"]) == {"functional", "technical", "implicit", "ambiguities"}
     assert "Requirement" in schema["$defs"]
+
+
+def test_long_prose_is_trimmed_but_long_anchor_still_fails():
+    import pytest
+    from pydantic import ValidationError
+    from rfp_agent.schemas import Requirement
+    base = {"id": "IR-01", "statement": "The system must log every decision.", "priority": "must",
+            "source_section": "2.1", "anchor": "Every decision must be logged."}
+    r = Requirement.model_validate({**base, "rationale": "x" * 350})
+    assert len(r.rationale) == 300 and r.rationale.endswith("...")
+    with pytest.raises(ValidationError):
+        Requirement.model_validate({**base, "anchor": "y" * 350})

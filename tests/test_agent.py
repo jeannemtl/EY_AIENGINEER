@@ -148,7 +148,7 @@ def _checked_agent(tmp_path, responses, counter, **loop):
     client = ScriptedClient(responses)
     tracer = Tracer(tmp_path / "trace.jsonl", run_id="r", model="m")
     spec = AgentSpec("extracteur", "system prompt", "v1", _registry(counter), SCHEMA, check_tool="lookup_section")
-    return Agent(spec, client, tracer, LoopConfig(**loop)), client, tmp_path / "trace.jsonl"
+    return Agent(spec, client, tracer, LoopConfig(**{"check_nudge": True, **loop})), client, tmp_path / "trace.jsonl"
 
 
 def test_answer_without_check_tool_gets_one_nudge(tmp_path):

@@ -39,6 +39,25 @@ def _canonical_list(values: Any) -> Any:
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
+    @model_validator(mode="before")
+    @classmethod
+    def _trim_long_prose(cls, data: Any) -> Any:
+        """Cut over-long prose fields to their limit instead of failing the whole answer.
+
+        qwen3:8b repeated one 300+ character rationale across 5 retries even though the
+        error named the field and the limit (run a85c6f). The limits keep the summary
+        readable; a trimmed sentence loses little. Anchors are never trimmed: they are
+        quotes checked against the RFP."""
+        if not isinstance(data, dict):
+            return data
+        data = dict(data)
+        for name, field in cls.model_fields.items():
+            limit = next((m.max_length for m in field.metadata if hasattr(m, "max_length")), None)
+            value = data.get(name)
+            if name != "anchor" and limit and isinstance(value, str) and len(value.strip()) > limit:
+                data[name] = value.strip()[: limit - 3].rstrip() + "..."
+        return data
+
 
 class Requirement(_Strict):
     id: str = Field(pattern=r"^(FR|TR|IR)-\d{2,3}$", description="FR-01 functional, TR-01 technical, IR-01 implicit")

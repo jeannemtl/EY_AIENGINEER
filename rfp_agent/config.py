@@ -49,7 +49,7 @@ class LoopConfig:
     max_iterations: int = 8
     max_tool_calls: int = 12
     tools_enabled: bool = True
-    check_nudge: bool = True
+    check_nudge: bool = False
 
 
 @dataclass(frozen=True)

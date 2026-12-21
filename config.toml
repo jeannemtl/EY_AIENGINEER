@@ -27,7 +27,7 @@ borderline_threshold = 0.65       # between this and match_threshold, the judge 
 max_iterations = 8                # LLM turns per agent before the loop is cut off (step 8)
 max_tool_calls = 12               # tool executions per agent before the loop is cut off (step 8)
 tools_enabled = true              # false = "pipeline without tools" baseline (step 21a)
-check_nudge = true                # ask once for the check tool if an agent answers without calling it
+check_nudge = false               # true = ask once for the check tool if an agent answers without calling it; off: run a85c6f showed the model re-sends its whole draft as tool input each time, ~7 min a turn on 8B
 
 [validation]
 max_retries = 4                   # schema / anchor-check retries per stage (steps 9a, 10, 13) — raised from 2: qwen3:8b needs more attempts for the large approach.json
