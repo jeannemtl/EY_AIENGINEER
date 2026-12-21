@@ -18,6 +18,10 @@ Caps, so a confused model can't loop forever or run up cost:
     the model is told it already has that result. This breaks the most common local
     model loop, asking the same question over and over.
 
+If an agent has a check tool (its validator) and answers without ever calling it, the
+loop asks once for the draft to be checked first (a tool_nudge event). Small local models
+tend to skip tools the prompt only recommends; this keeps the check inside the loop.
+
 If the model stops calling tools but its answer isn't JSON, one extra turn asks for
 the answer again with the schema enforced (constrained decoding). Schema enforcement
 is not used while tools are on offer, because constraining the output to the schema
@@ -43,6 +47,8 @@ from rfp_agent.tools import ToolRegistry
 from rfp_agent.trace import Stopwatch, Tracer
 
 FORCE_FINAL_NOTE = "Tool budget exhausted. Do not call more tools; give your final answer now as JSON."
+CHECK_NOTE = ("Before giving your final answer, call {tool} on your draft and fix anything it reports. "
+              "Then reply with the final JSON object only.")
 REFORMAT_NOTE = "Your last message was not valid JSON. Reply again with only the final JSON object, matching the schema."
 
 
@@ -53,6 +59,7 @@ class AgentSpec:
     prompt_version: str
     tools: ToolRegistry = field(default_factory=ToolRegistry)
     output_schema: dict[str, Any] | None = None  # JSON schema of the final answer
+    check_tool: str | None = None  # tool the agent must call before its final answer (asked once)
 
 
 @dataclass
@@ -123,6 +130,8 @@ class Agent:
         content = ""
         iteration = 0
         constrained_failed = False
+        tools_called: set[str] = set()
+        nudged = False
 
         while iteration < self.loop.max_iterations:
             iteration += 1
@@ -145,6 +154,13 @@ class Agent:
             messages.append(resp.as_message())
 
             if not resp.tool_calls or not offer_tools:
+                check = self.spec.check_tool
+                if offer_tools and self.loop.check_nudge and check and check not in tools_called and not nudged:
+                    # The model answered without checking its draft: ask once, then let it continue.
+                    nudged = True
+                    self.tracer.event(agent=self.spec.name, event="tool_nudge", tool=check, iteration=iteration)
+                    messages.append({"role": "user", "content": CHECK_NOTE.format(tool=check)})
+                    continue
                 content = resp.content
                 break
 
@@ -157,6 +173,7 @@ class Agent:
                     messages.append({"role": "tool", "tool_name": call.name, "content": FORCE_FINAL_NOTE})
                     continue
                 tool_calls_used += 1
+                tools_called.add(call.name)
                 key = call.name + json.dumps(call.arguments, sort_keys=True, default=str)
                 if key in seen:
                     self.tracer.event(agent=self.spec.name, event="repeated_tool_call", tool=call.name,

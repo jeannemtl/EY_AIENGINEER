@@ -33,7 +33,7 @@ RISKS = {"risks": [_risk(1, "low", "low"), _risk(2, "high", "high")], "assumptio
 def test_full_pipeline_writes_summary_trace_and_config(tmp_path):
     client = ScriptedClient([LLMResponse(content=json.dumps(x), input_tokens=100, output_tokens=50)
                              for x in (REQS, APPROACH, RISKS)])
-    summary, run_dir = run_pipeline(Config(), client=client, out_root=str(tmp_path))
+    summary, run_dir = run_pipeline(Config().override("loop", check_nudge=False), client=client, out_root=str(tmp_path))
     assert {p.name for p in run_dir.iterdir()} == {"config.json", "trace.jsonl", "summary.json", "summary.md"}
     saved = json.loads((run_dir / "summary.json").read_text())
     assert saved["requirements"]["functional"][0]["id"] == "FR-01"

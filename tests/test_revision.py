@@ -36,7 +36,8 @@ def _risks(gaps):
 def _run(tmp_path, responses, **revision):
     client = ScriptedClient(responses)
     tracer = Tracer(tmp_path / "t.jsonl", run_id="r", model="m")
-    cfg = Config().override("revision", **revision) if revision else Config()
+    cfg = Config().override("loop", check_nudge=False)
+    cfg = cfg.override("revision", **revision) if revision else cfg
     out = design_and_review(client, tracer, cfg, INDEX, REQS)
     events = [r["event"] for r in read_trace(tmp_path / "t.jsonl") if r["type"] == "event" and r["agent"] == "pipeline"]
     return out, client, events

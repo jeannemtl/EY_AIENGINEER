@@ -142,3 +142,39 @@ def test_force_final_skips_tools(tmp_path):
     agent, client, _ = _agent(tmp_path, [FINAL], [])
     agent.run("Fix your JSON", force_final=True)
     assert client.requests[0]["tools"] is None and client.requests[0]["format"] == SCHEMA
+
+
+def _checked_agent(tmp_path, responses, counter, **loop):
+    client = ScriptedClient(responses)
+    tracer = Tracer(tmp_path / "trace.jsonl", run_id="r", model="m")
+    spec = AgentSpec("extracteur", "system prompt", "v1", _registry(counter), SCHEMA, check_tool="lookup_section")
+    return Agent(spec, client, tracer, LoopConfig(**loop)), client, tmp_path / "trace.jsonl"
+
+
+def test_answer_without_check_tool_gets_one_nudge(tmp_path):
+    seen = []
+    agent, client, trace = _checked_agent(tmp_path, [FINAL, _call("2.1"), FINAL], seen)
+    r = agent.run("Extract")
+    assert json.loads(r.content) == {"answer": "done"} and r.tool_calls == 1 and seen == ["2.1"]
+    assert "call lookup_section" in client.requests[1]["messages"][-1]["content"]
+    assert client.requests[1]["tools"]  # tools still offered after the nudge
+    assert [e["event"] for e in read_trace(trace) if e["type"] == "event"] == ["tool_nudge"]
+
+
+def test_nudge_is_sent_only_once(tmp_path):
+    agent, client, trace = _checked_agent(tmp_path, [FINAL, FINAL], [])
+    r = agent.run("Extract")
+    assert json.loads(r.content) == {"answer": "done"} and len(client.requests) == 2
+
+
+def test_no_nudge_when_check_tool_was_called(tmp_path):
+    agent, client, trace = _checked_agent(tmp_path, [_call("1"), FINAL], [])
+    agent.run("Extract")
+    assert len(client.requests) == 2
+    assert not [e for e in read_trace(trace) if e["type"] == "event"]
+
+
+def test_no_nudge_when_tools_are_disabled(tmp_path):
+    agent, client, trace = _checked_agent(tmp_path, [FINAL], [], tools_enabled=False)
+    agent.run("Extract")
+    assert len(client.requests) == 1

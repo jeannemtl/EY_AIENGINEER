@@ -40,7 +40,7 @@ def find_uncovered_requirements_tool(reqs: Requirements) -> Tool:
 def build_architecte(client: LLMClient, tracer: Tracer, cfg: Config, index: SectionIndex, reqs: Requirements) -> Agent:
     prompt, version = load_prompt(NAME, cfg.paths.prompts)
     tools = ToolRegistry([lookup_section_tool(index), search_rfp_tool(index), find_uncovered_requirements_tool(reqs)])
-    return Agent(AgentSpec(NAME, prompt, version, tools, Approach.model_json_schema()), client, tracer, cfg.loop)
+    return Agent(AgentSpec(NAME, prompt, version, tools, Approach.model_json_schema(), check_tool="find_uncovered_requirements"), client, tracer, cfg.loop)
 
 
 def revision_message(reqs: Requirements, previous: Approach, gaps: list[BlockingGap]) -> str:

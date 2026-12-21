@@ -61,7 +61,7 @@ def build_critique(client: LLMClient, tracer: Tracer, cfg: Config, index: Sectio
     prompt, version = load_prompt(NAME, cfg.paths.prompts)
     tools = ToolRegistry([lookup_section_tool(index), search_rfp_tool(index),
                           check_coverage_tool(approach, reqs), validate_risks_tool(approach, reqs)])
-    return Agent(AgentSpec(NAME, prompt, version, tools, Risks.model_json_schema()), client, tracer, cfg.loop)
+    return Agent(AgentSpec(NAME, prompt, version, tools, Risks.model_json_schema(), check_tool="validate_risks"), client, tracer, cfg.loop)
 
 
 def run_critique(client: LLMClient, tracer: Tracer, cfg: Config, index: SectionIndex,

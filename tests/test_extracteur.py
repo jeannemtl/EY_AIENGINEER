@@ -53,7 +53,7 @@ def test_render_rfp_shows_section_ids():
 
 
 def test_extracteur_end_to_end_drops_items_still_ungrounded(tmp_path):
-    cfg = Config().override("validation", max_retries=1)
+    cfg = Config().override("validation", max_retries=1).override("loop", check_nudge=False)
     responses = [
         LLMResponse(content="", tool_calls=[ToolCall("search_rfp", {"query": "confidence score"})]),
         LLMResponse(content=json.dumps(_doc(GOOD, BAD))),  # attempt 1: FR-02 ungrounded

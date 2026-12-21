@@ -39,7 +39,7 @@ def test_cli_trace_on_a_real_run_folder(tmp_path, capsys):
     client = ScriptedClient(
         [LLMResponse(content="", tool_calls=[ToolCall("search_rfp", {"query": "SOC 2"})], input_tokens=50)]
         + [LLMResponse(content=json.dumps(x), input_tokens=100, output_tokens=40) for x in (REQS, APPROACH, RISKS)])
-    _, run_dir = run_pipeline(Config(), client=client, out_root=str(tmp_path))
+    _, run_dir = run_pipeline(Config().override("loop", check_nudge=False), client=client, out_root=str(tmp_path))
     assert aggregate_paths([run_dir])["totals"]["llm_calls"] == 4
     assert main(["trace", str(run_dir)]) == 0
     assert "| critique |" in capsys.readouterr().out

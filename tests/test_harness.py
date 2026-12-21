@@ -13,7 +13,7 @@ def test_harness_runs_configs_scores_and_writes_report(tmp_path):
     single = LLMResponse(content=json.dumps({"requirements": REQS, "approach": APPROACH, "risks": RISKS}))
     gen = ScriptedClient(full * 2 + [single] + [LLMResponse(content="{}")] * 3, model="qwen3:8b")
     judge = ScriptedClient([_scores()] * 50, model="llama3.1:8b")  # rubric calls plus any borderline-match calls
-    out = run_harness(Config(), n_runs=2, config_names=("full", "single_prompt"), client=gen, judge_client=judge,
+    out = run_harness(Config().override("loop", check_nudge=False), n_runs=2, config_names=("full", "single_prompt"), client=gen, judge_client=judge,
                       results_root=str(tmp_path))
     results = json.loads((out / "results.json").read_text())
     full_s, single_s = results["configs"]["full"]["summary"], results["configs"]["single_prompt"]["summary"]
@@ -35,7 +35,7 @@ def test_harness_evaluates_the_rfp_named_by_the_ground_truth(tmp_path):
     gt_path = tmp_path / "gt.json"
     gt_path.write_text(json.dumps(gt))
     gen = ScriptedClient([LLMResponse(content=json.dumps(x)) for x in (REQS, APPROACH, RISKS)])
-    out = run_harness(Config(), n_runs=1, config_names=("full",), use_judge=False, client=gen,
+    out = run_harness(Config().override("loop", check_nudge=False), n_runs=1, config_names=("full",), use_judge=False, client=gen,
                       judge_client=ScriptedClient([]), results_root=str(tmp_path / "res"),
                       ground_truth_path=str(gt_path))
     results = json.loads((out / "results.json").read_text())

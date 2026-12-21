@@ -72,7 +72,7 @@ def test_critique_end_to_end(tmp_path):
                                                      "requirement_ids": ["TR-01"]}]))),
     ])
     tracer = Tracer(tmp_path / "t.jsonl", run_id="r", model="m")
-    risks = run_critique(client, tracer, Config(), INDEX, REQS, APPROACH)
+    risks = run_critique(client, tracer, Config().override("loop", check_nudge=False), INDEX, REQS, APPROACH)
     assert len(risks.blocking_gaps) == 1
     first = client.requests[0]["messages"][1]["content"]
     assert '"requirements"' in first and '"approach"' in first  # step 14

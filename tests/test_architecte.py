@@ -57,7 +57,7 @@ def test_architecte_end_to_end_with_coverage_retry(tmp_path):
         LLMResponse(content=json.dumps(_approach("FR-01", "FR-02", "TR-01"))),  # fixed on retry
     ])
     tracer = Tracer(tmp_path / "t.jsonl", run_id="r", model="m")
-    approach = run_architecte(client, tracer, Config(), INDEX, REQS)
+    approach = run_architecte(client, tracer, Config().override("loop", check_nudge=False), INDEX, REQS)
     assert len(approach.coverage) == 3
     first_user = client.requests[0]["messages"][1]["content"]
     assert '"FR-01"' in first_user  # step 11: requirements JSON injected

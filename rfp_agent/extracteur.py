@@ -30,7 +30,8 @@ def render_rfp(index: SectionIndex) -> str:
 def build_extracteur(client: LLMClient, tracer: Tracer, cfg: Config, index: SectionIndex) -> Agent:
     prompt, version = load_prompt(NAME, cfg.paths.prompts)
     tools = ToolRegistry([search_rfp_tool(index), lookup_section_tool(index), validate_requirements_tool(index)])
-    spec = AgentSpec(NAME, prompt, version, tools, Requirements.model_json_schema())
+    spec = AgentSpec(NAME, prompt, version, tools, Requirements.model_json_schema(),
+                     check_tool="validate_requirements")
     return Agent(spec, client, tracer, cfg.loop)
 
 
