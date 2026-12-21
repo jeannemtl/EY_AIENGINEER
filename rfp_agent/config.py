@@ -22,6 +22,7 @@ class ModelConfig:
     temperature: float = 0.0
     seed: int = 42
     num_ctx: int = 16384
+    max_output_tokens: int = 8192
     timeout_s: int = 300
     think: bool = False
 
@@ -105,6 +106,8 @@ class Config:
             errors.append("revision.max_rounds must be >= 0")
         if not 0.0 <= self.model.temperature <= 2.0:
             errors.append("model.temperature must be between 0 and 2")
+        if self.model.max_output_tokens < 256:
+            errors.append("model.max_output_tokens must be >= 256")
         if self.model.num_ctx < 2048:
             errors.append("model.num_ctx must be >= 2048")
         if self.judge.name == self.model.name:

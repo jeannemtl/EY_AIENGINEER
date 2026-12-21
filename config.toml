@@ -8,6 +8,7 @@ base_url = "http://localhost:11434"
 temperature = 0.0                 # deterministic as far as the backend allows
 seed = 42
 num_ctx = 16384                   # Ollama's default context is small and it truncates silently; the run refuses an RFP over half this
+max_output_tokens = 8192          # cap per reply (Ollama num_predict): a runaway generation fails fast as truncated JSON and is retried, instead of running into the timeout
 timeout_s = 1200                # raised from 300: the phantom-ban fix makes the Architecte emit ~2x output (16 components + 40 coverage entries), which runs 10+ min on 8B local
 think = false                     # turn off qwen3's thinking tokens: faster and cheaper, we want JSON
 

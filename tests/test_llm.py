@@ -57,7 +57,7 @@ def test_chat_sends_options_tools_and_parses_tool_calls(server):
     tools = [{"type": "function", "function": {"name": "lookup_section", "parameters": {}}}]
     r = _client(server).chat([{"role": "user", "content": "hi"}], tools=tools, format={"type": "object"})
     sent = _FakeOllama.requests[0]
-    assert sent["options"] == {"temperature": 0.0, "seed": 42, "num_ctx": 16384}
+    assert sent["options"] == {"temperature": 0.0, "seed": 42, "num_ctx": 16384, "num_predict": 8192}
     assert sent["tools"] == tools and sent["format"] == {"type": "object"} and sent["stream"] is False
     assert sent["think"] is False
     assert r.tool_calls == [ToolCall("lookup_section", {"section_id": "4.2"})]
@@ -119,3 +119,20 @@ def test_server_error_is_retried_with_backoff_then_succeeds(server):
         assert calls["n"] == 2
     finally:
         _FakeOllama.do_POST = original
+
+
+def test_timeout_is_not_retried():
+    import socket
+    import time
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    sock.listen(8)  # accepts connections, never answers
+    try:
+        c = OllamaClient(ModelConfig(base_url=f"http://127.0.0.1:{sock.getsockname()[1]}", timeout_s=1))
+        c.BACKOFF_S = (0.0, 0.0, 0.0)
+        start = time.monotonic()
+        with pytest.raises(LLMError, match="timed out"):
+            c.chat([{"role": "user", "content": "hi"}])
+        assert time.monotonic() - start < 2.5  # one attempt, not four
+    finally:
+        sock.close()

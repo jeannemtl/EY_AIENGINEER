@@ -89,7 +89,11 @@ class OllamaClient:
                 if e.code < 500:
                     raise LLMError(f"Ollama {path} returned HTTP {e.code}: {body}") from e
                 last_err = LLMError(f"Ollama {path} returned HTTP {e.code}: {body}")
-            except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            except TimeoutError as e:  # a slow generation repeats if retried: fail now
+                raise LLMError(f"Ollama {path} timed out after {self.cfg.timeout_s} s: {e}") from e
+            except (urllib.error.URLError, ConnectionError) as e:
+                if isinstance(getattr(e, "reason", None), TimeoutError):
+                    raise LLMError(f"Ollama {path} timed out after {self.cfg.timeout_s} s") from e
                 last_err = LLMError(f"Cannot reach Ollama at {url}: {e}. Is `ollama serve` running?")
             if wait is not None:
                 time.sleep(wait)
@@ -101,7 +105,8 @@ class OllamaClient:
             "model": self.model,
             "messages": messages,
             "stream": False,
-            "options": {"temperature": self.temperature, "seed": self.cfg.seed, "num_ctx": self.cfg.num_ctx},
+            "options": {"temperature": self.temperature, "seed": self.cfg.seed, "num_ctx": self.cfg.num_ctx,
+                        "num_predict": self.cfg.max_output_tokens},
         }
         if tools:
             payload["tools"] = tools
