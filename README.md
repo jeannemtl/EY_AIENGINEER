@@ -37,6 +37,8 @@ inputs/rfp_brief.md
   (`rfp-agent explain`).
 - **Trace**: every LLM call, tool call and control decision is one line in `trace.jsonl`.
 
+Why it is built this way, and every failure seen in real runs with its fix: [DECISIONS.md](DECISIONS.md).
+
 ## How to run
 
 Requirements: Python 3.11+, and about 8 GB of free memory for an 8B model.
@@ -174,7 +176,7 @@ suite needs no LLM and runs in a few seconds.
 | `eval/` | ground truth, matching, metrics, judge and calibration, variance, baselines, trace tables, harness |
 | `inputs/` | the RFP brief (synthetic, see ASSUMPTIONS.md) |
 | `tests/` | unit and end-to-end tests |
-| `DECISIONS.md` | trade-offs, failure modes and fixes |
+| [DECISIONS.md](DECISIONS.md) | trade-offs, failure modes and fixes |
 | `ASSUMPTIONS.md` | assumptions about the input, model and ground truth |
 | `TIME_LOG.md` | roughly how long each part took |
 
@@ -186,5 +188,5 @@ suite needs no LLM and runs in a few seconds.
 | Prompt assets with notes | `prompts/`, `prompts/NOTES.md` |
 | Evaluation harness with sample results | `eval/`, `rfp-agent eval`, `eval/results/` |
 | Observability | `trace.jsonl`, `rfp-agent trace` |
-| DECISIONS.md | `DECISIONS.md` |
+| DECISIONS.md | [DECISIONS.md](DECISIONS.md) |
 | Demo | see `DEMO.md` |
