@@ -1,0 +1,1062 @@
+{
+  "timestamp": "20261221T184804Z",
+  "runs_per_config": 3,
+  "generator": "qwen3:8b",
+  "judge": "llama3.1:8b",
+  "embeddings": "nomic-embed-text",
+  "ground_truth": "eval/ground_truth.json",
+  "rfp": "inputs/rfp_brief.md",
+  "configs": {
+    "full": {
+      "summary": {
+        "config": "full",
+        "runs": 3,
+        "schema_valid_rate": 1.0,
+        "errors": [],
+        "metrics": {
+          "recall": {
+            "mean": 0.728,
+            "std": 0.032,
+            "min": 0.705,
+            "max": 0.773
+          },
+          "precision_grounded": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_vs_ground_truth": {
+            "mean": 0.867,
+            "std": 0.027,
+            "min": 0.829,
+            "max": 0.886
+          },
+          "traceable_share": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "judge_mean": {
+            "mean": 4.2,
+            "std": 0.0,
+            "min": 4.2,
+            "max": 4.2
+          },
+          "extracted": {
+            "mean": 37,
+            "std": 2.828,
+            "min": 35,
+            "max": 41
+          }
+        },
+        "requirement_overlap": {
+          "pairs": 3,
+          "overlap": {
+            "mean": 0.818,
+            "std": 0.129,
+            "min": 0.727,
+            "max": 1.0
+          }
+        }
+      },
+      "observability": {
+        "runs": 3,
+        "agents": {
+          "extracteur": {
+            "llm_calls": 10,
+            "input_tokens": 64315,
+            "output_tokens": 35131,
+            "cost_usd": 0.0,
+            "p50_ms": 231830.9,
+            "p95_ms": 409349.5,
+            "max_ms": 409349.5
+          },
+          "architecte": {
+            "llm_calls": 5,
+            "input_tokens": 27545,
+            "output_tokens": 14944,
+            "cost_usd": 0.0,
+            "p50_ms": 210857.0,
+            "p95_ms": 227917.5,
+            "max_ms": 227917.5
+          },
+          "critique": {
+            "llm_calls": 13,
+            "input_tokens": 113703,
+            "output_tokens": 25302,
+            "cost_usd": 0.0,
+            "p50_ms": 86766.1,
+            "p95_ms": 426243.2,
+            "max_ms": 426243.2
+          }
+        },
+        "tools": {
+          "check_coverage": {
+            "calls": 3,
+            "failures": 0,
+            "p50_ms": 0.2,
+            "p95_ms": 0.2,
+            "max_ms": 0.2
+          },
+          "validate_risks": {
+            "calls": 2,
+            "failures": 0,
+            "p50_ms": 1.0,
+            "p95_ms": 1.2,
+            "max_ms": 1.2
+          }
+        },
+        "events": {
+          "run_start": 3,
+          "validation_retry": 12,
+          "format_fallback": 12,
+          "stage_done": 9,
+          "run_end": 3,
+          "format_enforced": 2
+        },
+        "totals": {
+          "llm_calls": 28,
+          "input_tokens": 205563,
+          "output_tokens": 75377,
+          "cost_usd": 0.0,
+          "tool_calls": 5,
+          "llm_latency": {
+            "p50_ms": 210857.0,
+            "p95_ms": 421783.0,
+            "max_ms": 426243.2
+          },
+          "wall_time_s_per_run": 1944.0
+        }
+      },
+      "missed_most_often": [
+        [
+          "GT-F11",
+          3
+        ],
+        [
+          "GT-F17",
+          3
+        ],
+        [
+          "GT-F18",
+          3
+        ],
+        [
+          "GT-F19",
+          3
+        ],
+        [
+          "GT-F20",
+          3
+        ],
+        [
+          "GT-I01",
+          3
+        ],
+        [
+          "GT-I02",
+          3
+        ],
+        [
+          "GT-I03",
+          3
+        ],
+        [
+          "GT-I04",
+          3
+        ],
+        [
+          "GT-F21",
+          2
+        ]
+      ],
+      "per_run": [
+        {
+          "run_id": "20261221T184805Z-5ad113",
+          "schema_valid": true,
+          "extracted": 41,
+          "ground_truth": 44,
+          "matched": 34,
+          "recall": 0.773,
+          "recall_by_category": {
+            "functional": 0.739,
+            "technical": 1.0,
+            "implicit": 0.0
+          },
+          "precision_grounded": 1.0,
+          "precision_vs_ground_truth": 0.829,
+          "traceable_share": 1.0,
+          "matched_by_judge": 0,
+          "missed": [
+            "GT-F03",
+            "GT-F11",
+            "GT-F17",
+            "GT-F18",
+            "GT-F19",
+            "GT-F20",
+            "GT-I01",
+            "GT-I02",
+            "GT-I03",
+            "GT-I04"
+          ],
+          "unmatched_extracted": [
+            "FR-20",
+            "FR-21",
+            "FR-22",
+            "FR-23",
+            "FR-24",
+            "FR-29",
+            "TR-02"
+          ],
+          "matches": [
+            {
+              "extracted_id": "FR-15",
+              "truth_id": "GT-T03",
+              "similarity": 0.985,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-34",
+              "truth_id": "GT-F23",
+              "similarity": 0.966,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-03",
+              "truth_id": "GT-T09",
+              "similarity": 0.955,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-19",
+              "truth_id": "GT-T08",
+              "similarity": 0.951,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-04",
+              "truth_id": "GT-F05",
+              "similarity": 0.948,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-32",
+              "truth_id": "GT-F21",
+              "similarity": 0.945,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-05",
+              "truth_id": "GT-F06",
+              "similarity": 0.935,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-07",
+              "truth_id": "GT-F08",
+              "similarity": 0.93,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-08",
+              "truth_id": "GT-F09",
+              "similarity": 0.93,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-01",
+              "truth_id": "GT-F01",
+              "similarity": 0.921,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-14",
+              "truth_id": "GT-T02",
+              "similarity": 0.916,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-01",
+              "truth_id": "GT-T04",
+              "similarity": 0.912,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-26",
+              "truth_id": "GT-F15",
+              "similarity": 0.91,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-25",
+              "truth_id": "GT-T14",
+              "similarity": 0.909,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-05",
+              "truth_id": "GT-T11",
+              "similarity": 0.906,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-33",
+              "truth_id": "GT-F22",
+              "similarity": 0.903,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-07",
+              "truth_id": "GT-T13",
+              "similarity": 0.901,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-04",
+              "truth_id": "GT-T10",
+              "similarity": 0.9,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-28",
+              "truth_id": "GT-F16",
+              "similarity": 0.897,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-02",
+              "truth_id": "GT-F02",
+              "similarity": 0.896,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-03",
+              "truth_id": "GT-F04",
+              "similarity": 0.889,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-30",
+              "truth_id": "GT-T16",
+              "similarity": 0.888,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-12",
+              "truth_id": "GT-F14",
+              "similarity": 0.881,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-16",
+              "truth_id": "GT-T05",
+              "similarity": 0.881,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-06",
+              "truth_id": "GT-F07",
+              "similarity": 0.875,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-13",
+              "truth_id": "GT-T01",
+              "similarity": 0.868,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-10",
+              "truth_id": "GT-F12",
+              "similarity": 0.863,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-27",
+              "truth_id": "GT-T15",
+              "similarity": 0.86,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-09",
+              "truth_id": "GT-F10",
+              "similarity": 0.838,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-06",
+              "truth_id": "GT-T12",
+              "similarity": 0.837,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-11",
+              "truth_id": "GT-F13",
+              "similarity": 0.835,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-18",
+              "truth_id": "GT-T07",
+              "similarity": 0.823,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-17",
+              "truth_id": "GT-T06",
+              "similarity": 0.814,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-31",
+              "truth_id": "GT-T17",
+              "similarity": 0.812,
+              "decided_by": "embedding"
+            }
+          ],
+          "judge": {
+            "judge_model": "llama3.1:8b",
+            "rubric_version": "2aa4bc1a75",
+            "scores": {
+              "grounding": 5,
+              "completeness": 5,
+              "approach_fit": 4,
+              "risk_quality": 3,
+              "clarity": 4
+            },
+            "mean": 4.2,
+            "justifications": {
+              "grounding": "All requirements are faithfully stated from the RFP, without any invented or wrong statements.",
+              "completeness": "The summary captures all important requirements, including 'must' ones, and does not miss any key aspects of the RFP.",
+              "approach_fit": "The approach generally fits the requirements and respects the stated constraints, but some details are not fully addressed or require further clarification.",
+              "risk_quality": "The risks identified are specific to this RFP, but some of them seem generic or lack actionable mitigations, requiring further refinement.",
+              "clarity": "The summary is generally clear and easy to understand, but some sections require close reading to fully grasp the details, and a few assumptions are not clearly stated."
+            },
+            "input_tokens": 7693,
+            "output_tokens": 234
+          },
+          "judge_mean": 4.2
+        },
+        {
+          "run_id": "20261221T192928Z-036908",
+          "schema_valid": true,
+          "extracted": 35,
+          "ground_truth": 44,
+          "matched": 31,
+          "recall": 0.705,
+          "recall_by_category": {
+            "functional": 0.652,
+            "technical": 0.941,
+            "implicit": 0.0
+          },
+          "precision_grounded": 1.0,
+          "precision_vs_ground_truth": 0.886,
+          "traceable_share": 1.0,
+          "matched_by_judge": 0,
+          "missed": [
+            "GT-F11",
+            "GT-F17",
+            "GT-F18",
+            "GT-F19",
+            "GT-F20",
+            "GT-F21",
+            "GT-F22",
+            "GT-F23",
+            "GT-I01",
+            "GT-I02",
+            "GT-I03",
+            "GT-I04",
+            "GT-T17"
+          ],
+          "unmatched_extracted": [
+            "FR-15",
+            "FR-29",
+            "IR-01",
+            "TR-02"
+          ],
+          "matches": [
+            {
+              "extracted_id": "IR-02",
+              "truth_id": "GT-T03",
+              "similarity": 0.985,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-20",
+              "truth_id": "GT-T09",
+              "similarity": 0.955,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-19",
+              "truth_id": "GT-T08",
+              "similarity": 0.951,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-04",
+              "truth_id": "GT-F05",
+              "similarity": 0.948,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-05",
+              "truth_id": "GT-F06",
+              "similarity": 0.935,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-07",
+              "truth_id": "GT-F08",
+              "similarity": 0.93,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-08",
+              "truth_id": "GT-F09",
+              "similarity": 0.93,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-01",
+              "truth_id": "GT-F01",
+              "similarity": 0.921,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-14",
+              "truth_id": "GT-T02",
+              "similarity": 0.916,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-01",
+              "truth_id": "GT-T04",
+              "similarity": 0.912,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-26",
+              "truth_id": "GT-F15",
+              "similarity": 0.91,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-25",
+              "truth_id": "GT-T14",
+              "similarity": 0.909,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-22",
+              "truth_id": "GT-T11",
+              "similarity": 0.906,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-24",
+              "truth_id": "GT-T13",
+              "similarity": 0.901,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-21",
+              "truth_id": "GT-T10",
+              "similarity": 0.9,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-28",
+              "truth_id": "GT-F16",
+              "similarity": 0.897,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-02",
+              "truth_id": "GT-F02",
+              "similarity": 0.896,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-03",
+              "truth_id": "GT-F04",
+              "similarity": 0.889,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-30",
+              "truth_id": "GT-T16",
+              "similarity": 0.888,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-12",
+              "truth_id": "GT-F14",
+              "similarity": 0.881,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-16",
+              "truth_id": "GT-T05",
+              "similarity": 0.881,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-31",
+              "truth_id": "GT-F03",
+              "similarity": 0.875,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-06",
+              "truth_id": "GT-F07",
+              "similarity": 0.875,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-13",
+              "truth_id": "GT-T01",
+              "similarity": 0.868,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-10",
+              "truth_id": "GT-F12",
+              "similarity": 0.863,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-27",
+              "truth_id": "GT-T15",
+              "similarity": 0.86,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-09",
+              "truth_id": "GT-F10",
+              "similarity": 0.838,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-23",
+              "truth_id": "GT-T12",
+              "similarity": 0.837,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-11",
+              "truth_id": "GT-F13",
+              "similarity": 0.835,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-18",
+              "truth_id": "GT-T07",
+              "similarity": 0.823,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-17",
+              "truth_id": "GT-T06",
+              "similarity": 0.814,
+              "decided_by": "embedding"
+            }
+          ],
+          "judge": {
+            "judge_model": "llama3.1:8b",
+            "rubric_version": "2aa4bc1a75",
+            "scores": {
+              "grounding": 5,
+              "completeness": 5,
+              "approach_fit": 4,
+              "risk_quality": 3,
+              "clarity": 4
+            },
+            "mean": 4.2,
+            "justifications": {
+              "grounding": "All requirements are faithfully stated from the RFP.",
+              "completeness": "The summary captures all important requirements, including 'must' ones.",
+              "approach_fit": "The approach addresses most requirements and respects the stated constraints, but some details are not fully specified.",
+              "risk_quality": "Risks are specific to this RFP, but some mitigation strategies seem generic or incomplete.",
+              "clarity": "The summary is clear and concise, but some technical details require additional explanation for a bid manager to act on it without rereading the RFP."
+            },
+            "input_tokens": 5339,
+            "output_tokens": 201
+          },
+          "judge_mean": 4.2
+        },
+        {
+          "run_id": "20261221T195722Z-a938ae",
+          "schema_valid": true,
+          "extracted": 35,
+          "ground_truth": 44,
+          "matched": 31,
+          "recall": 0.705,
+          "recall_by_category": {
+            "functional": 0.652,
+            "technical": 0.941,
+            "implicit": 0.0
+          },
+          "precision_grounded": 1.0,
+          "precision_vs_ground_truth": 0.886,
+          "traceable_share": 1.0,
+          "matched_by_judge": 0,
+          "missed": [
+            "GT-F11",
+            "GT-F17",
+            "GT-F18",
+            "GT-F19",
+            "GT-F20",
+            "GT-F21",
+            "GT-F22",
+            "GT-F23",
+            "GT-I01",
+            "GT-I02",
+            "GT-I03",
+            "GT-I04",
+            "GT-T17"
+          ],
+          "unmatched_extracted": [
+            "FR-15",
+            "FR-29",
+            "IR-01",
+            "TR-02"
+          ],
+          "matches": [
+            {
+              "extracted_id": "IR-02",
+              "truth_id": "GT-T03",
+              "similarity": 0.985,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-20",
+              "truth_id": "GT-T09",
+              "similarity": 0.955,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-19",
+              "truth_id": "GT-T08",
+              "similarity": 0.951,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-04",
+              "truth_id": "GT-F05",
+              "similarity": 0.948,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-05",
+              "truth_id": "GT-F06",
+              "similarity": 0.935,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-07",
+              "truth_id": "GT-F08",
+              "similarity": 0.93,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-08",
+              "truth_id": "GT-F09",
+              "similarity": 0.93,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-01",
+              "truth_id": "GT-F01",
+              "similarity": 0.921,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-14",
+              "truth_id": "GT-T02",
+              "similarity": 0.916,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-01",
+              "truth_id": "GT-T04",
+              "similarity": 0.912,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-26",
+              "truth_id": "GT-F15",
+              "similarity": 0.91,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-25",
+              "truth_id": "GT-T14",
+              "similarity": 0.909,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-22",
+              "truth_id": "GT-T11",
+              "similarity": 0.906,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-24",
+              "truth_id": "GT-T13",
+              "similarity": 0.901,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-21",
+              "truth_id": "GT-T10",
+              "similarity": 0.9,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-28",
+              "truth_id": "GT-F16",
+              "similarity": 0.897,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-02",
+              "truth_id": "GT-F02",
+              "similarity": 0.896,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-03",
+              "truth_id": "GT-F04",
+              "similarity": 0.889,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-30",
+              "truth_id": "GT-T16",
+              "similarity": 0.888,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-12",
+              "truth_id": "GT-F14",
+              "similarity": 0.881,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-16",
+              "truth_id": "GT-T05",
+              "similarity": 0.881,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-31",
+              "truth_id": "GT-F03",
+              "similarity": 0.875,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-06",
+              "truth_id": "GT-F07",
+              "similarity": 0.875,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-13",
+              "truth_id": "GT-T01",
+              "similarity": 0.868,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-10",
+              "truth_id": "GT-F12",
+              "similarity": 0.863,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-27",
+              "truth_id": "GT-T15",
+              "similarity": 0.86,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-09",
+              "truth_id": "GT-F10",
+              "similarity": 0.838,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-23",
+              "truth_id": "GT-T12",
+              "similarity": 0.837,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-11",
+              "truth_id": "GT-F13",
+              "similarity": 0.835,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-18",
+              "truth_id": "GT-T07",
+              "similarity": 0.823,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-17",
+              "truth_id": "GT-T06",
+              "similarity": 0.814,
+              "decided_by": "embedding"
+            }
+          ],
+          "judge": {
+            "judge_model": "llama3.1:8b",
+            "rubric_version": "2aa4bc1a75",
+            "scores": {
+              "grounding": 5,
+              "completeness": 5,
+              "approach_fit": 4,
+              "risk_quality": 3,
+              "clarity": 4
+            },
+            "mean": 4.2,
+            "justifications": {
+              "grounding": "All requirements are faithfully stated from the RFP.",
+              "completeness": "The summary captures all important requirements, including 'must' ones.",
+              "approach_fit": "The approach addresses most requirements and respects the stated constraints, but some details are not fully specified.",
+              "risk_quality": "Risks are specific to this RFP, but some mitigation strategies seem generic or incomplete.",
+              "clarity": "The summary is clear and concise, but some technical details require additional explanation for a bid manager to act on it without rereading the RFP."
+            },
+            "input_tokens": 5339,
+            "output_tokens": 201
+          },
+          "judge_mean": 4.2
+        }
+      ]
+    },
+    "no_tools": {
+      "summary": {
+        "config": "no_tools",
+        "runs": 3,
+        "schema_valid_rate": 0.0,
+        "errors": [
+          "StageFailed: extracteur: no valid output after 5 attempts (schema)",
+          "StageFailed: extracteur: no valid output after 5 attempts (schema)",
+          "StageFailed: extracteur: no valid output after 5 attempts (schema)"
+        ],
+        "metrics": {
+          "recall": null,
+          "precision_grounded": null,
+          "precision_vs_ground_truth": null,
+          "traceable_share": null,
+          "judge_mean": null,
+          "extracted": null
+        },
+        "requirement_overlap": {
+          "pairs": 0,
+          "overlap": null
+        }
+      },
+      "observability": {
+        "runs": 3,
+        "agents": {
+          "extracteur": {
+            "llm_calls": 15,
+            "input_tokens": 90483,
+            "output_tokens": 30531,
+            "cost_usd": 0.0,
+            "p50_ms": 143615.0,
+            "p95_ms": 168333.3,
+            "max_ms": 168333.3
+          }
+        },
+        "tools": {},
+        "events": {
+          "run_start": 3,
+          "format_fallback": 15,
+          "validation_retry": 12,
+          "stage_failed": 3,
+          "run_failed": 3
+        },
+        "totals": {
+          "llm_calls": 15,
+          "input_tokens": 90483,
+          "output_tokens": 30531,
+          "cost_usd": 0.0,
+          "tool_calls": 0,
+          "llm_latency": {
+            "p50_ms": 143615.0,
+            "p95_ms": 168333.3,
+            "max_ms": 168333.3
+          },
+          "wall_time_s_per_run": 792.4
+        }
+      },
+      "missed_most_often": [],
+      "per_run": []
+    },
+    "single_prompt": {
+      "summary": {
+        "config": "single_prompt",
+        "runs": 3,
+        "schema_valid_rate": 0.0,
+        "errors": [
+          "StageFailed: single_prompt: no valid output after 5 attempts (schema)",
+          "StageFailed: single_prompt: no valid output after 5 attempts (schema)",
+          "StageFailed: single_prompt: no valid output after 5 attempts (schema)"
+        ],
+        "metrics": {
+          "recall": null,
+          "precision_grounded": null,
+          "precision_vs_ground_truth": null,
+          "traceable_share": null,
+          "judge_mean": null,
+          "extracted": null
+        },
+        "requirement_overlap": {
+          "pairs": 0,
+          "overlap": null
+        }
+      },
+      "observability": {
+        "runs": 3,
+        "agents": {
+          "single_prompt": {
+            "llm_calls": 15,
+            "input_tokens": 142845,
+            "output_tokens": 88413,
+            "cost_usd": 0.0,
+            "p50_ms": 485046.5,
+            "p95_ms": 530543.4,
+            "max_ms": 530543.4
+          }
+        },
+        "tools": {},
+        "events": {
+          "run_start": 3,
+          "format_fallback": 15,
+          "validation_retry": 12,
+          "stage_failed": 3
+        },
+        "totals": {
+          "llm_calls": 15,
+          "input_tokens": 142845,
+          "output_tokens": 88413,
+          "cost_usd": 0.0,
+          "tool_calls": 0,
+          "llm_latency": {
+            "p50_ms": 485046.5,
+            "p95_ms": 530543.4,
+            "max_ms": 530543.4
+          },
+          "wall_time_s_per_run": null
+        }
+      },
+      "missed_most_often": [],
+      "per_run": []
+    }
+  }
+}
