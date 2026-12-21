@@ -19,7 +19,7 @@ each run's `trace.jsonl`. Every run was local Ollama, so every run cost $0.
 
 - The build took 1 h 15 min of commits because each step was drafted with Claude as a coding assistant and committed as soon as I reviewed and approved it.
 - Most of the time after the build was spent waiting on runs: one full run takes 35 to 45 minutes on a laptop with qwen3:8b.
-- About 11 h 35 min of the total was machine time waiting on runs: about 7 h 20 min before the consistency eval, which added 4 h 17 min. The token spend across all runs is about 1.4 million tokens.
+- About 11 h 35 min of the total was machine time waiting on runs: about 7 h 20 min before the consistency eval, which added 4 h 17 min. The token spend across all runs is about 2 million tokens (1.4 million before the consistency eval, which used about 630,000).
 
 ## 2. Build, 20 December
 
