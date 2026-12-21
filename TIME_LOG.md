@@ -15,10 +15,11 @@ each run's `trace.jsonl`. Every run was local Ollama, so every run cost $0.
 | 6. Documentation and eval sanity pass | 09:40 to 11:36, 21 Dec | about 2 h |
 | 7. Demo link and README updates | 11:36 to 13:41, 21 Dec | about 2 h |
 | 8. Consistency eval and diagnostic | 13:48 to 18:19, 21 Dec | about 4 h 30 min, mostly machine time |
+| **Total** | 14:23, 20 Dec, to 18:19, 21 Dec | **about 20 h 35 min** (planning and the overnight gap not counted) |
 
 - The build took 1 h 15 min of commits because each step was drafted with Claude as a coding assistant and committed as soon as I reviewed and approved it.
 - Most of the time after the build was spent waiting on runs: one full run takes 35 to 45 minutes on a laptop with qwen3:8b.
-- Recorded run time adds up to about 7 h 20 min before the consistency eval, which added 4 h 17 min. The token spend across all runs is about 1.4 million tokens.
+- About 11 h 35 min of the total was machine time waiting on runs: about 7 h 20 min before the consistency eval, which added 4 h 17 min. The token spend across all runs is about 1.4 million tokens.
 
 ## 2. Build, 20 December
 
