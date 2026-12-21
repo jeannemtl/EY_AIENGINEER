@@ -174,10 +174,10 @@ suite needs no LLM and runs in a few seconds.
 | `rfp_agent/` | the app: loader, sections, trace, config, llm, tools, agent, stage, schemas, grounding, the three agents, pipeline, merge, traceability, cli |
 | `prompts/` | the agents' and judge's prompts, plus [`NOTES.md`](prompts/NOTES.md) on why they work |
 | `eval/` | ground truth, matching, metrics, judge and calibration, variance, baselines, trace tables, harness |
-| `inputs/` | the RFP brief (synthetic, see ASSUMPTIONS.md) |
+| `inputs/` | the RFP brief (synthetic, see [ASSUMPTIONS.md](ASSUMPTIONS.md)) |
 | `tests/` | unit and end-to-end tests |
 | [DECISIONS.md](DECISIONS.md) | trade-offs, failure modes and fixes |
-| `ASSUMPTIONS.md` | assumptions about the input, model and ground truth |
+| [ASSUMPTIONS.md](ASSUMPTIONS.md) | assumptions about the input, model and ground truth |
 | `TIME_LOG.md` | roughly how long each part took |
 
 ## Brief deliverables
