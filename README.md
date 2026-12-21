@@ -124,6 +124,11 @@ Sample from run `20261221T001644Z-ef433e` (qwen3:8b on a laptop, first end-to-en
 | architecte | 4 | 27,341 | 8,741 | 134 | 265 |
 | critique | 4 | 30,401 | 3,811 | 62 | 116 |
 
+The latest run, inside the eval (`eval/results/20261221T145623Z/report.md`): 8 LLM calls, 3 tool calls
+(check_coverage once, validate_risks twice, no failures), 101,244 tokens, 41.6 minutes, $0. The Architecte
+needed one call; the Critique was slowest (5 calls, p50 6.8 min). Two `format_fallback` and two
+`validation_retry` events were absorbed.
+
 ## Evaluation
 
 ```bash
