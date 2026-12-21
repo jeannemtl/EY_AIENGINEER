@@ -74,6 +74,8 @@ rfp-agent run --input inputs/other.md --debug   # another RFP, saving full promp
 ```
 
 It prints the run folder at the end. Open `outputs/runs/<run_id>/summary.md` to read the result.
+To see a result without running anything, read [outputs/sample/summary.md](outputs/sample/summary.md)
+(run 2680b3: 41 requirements, 18 components, 41 of 41 mapped, 30 risks).
 
 **5. Look inside the run:**
 
@@ -188,6 +190,7 @@ suite needs no LLM and runs in a few seconds.
 | `rfp_agent/` | the app: loader, sections, trace, config, llm, tools, agent, stage, schemas, grounding, the three agents, pipeline, merge, traceability, cli |
 | `prompts/` | the agents' and judge's prompts, plus [`NOTES.md`](prompts/NOTES.md) on why they work |
 | `eval/` | ground truth, matching, metrics, judge and calibration, variance, baselines, trace tables, harness |
+| `outputs/sample/` | a sample result: summary.md and summary.json from run 2680b3 |
 | `inputs/` | the RFP brief (synthetic, see [ASSUMPTIONS.md](ASSUMPTIONS.md)) |
 | `tests/` | unit and end-to-end tests |
 | [DECISIONS.md](DECISIONS.md) | trade-offs, failure modes and fixes |
@@ -203,4 +206,4 @@ suite needs no LLM and runs in a few seconds.
 | Evaluation harness with sample results | `eval/`, `rfp-agent eval`, `eval/results/` |
 | Observability | `trace.jsonl`, `rfp-agent trace` |
 | DECISIONS.md | [DECISIONS.md](DECISIONS.md) |
-| Demo | see `DEMO.md` |
+| Demo | 3 to 5 minute recording (link to be added) |
