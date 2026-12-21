@@ -128,10 +128,10 @@ Sample from run `20261221T001644Z-ef433e` (qwen3:8b on a laptop, first end-to-en
 | architecte | 4 | 27,341 | 8,741 | 134 | 265 |
 | critique | 4 | 30,401 | 3,811 | 62 | 116 |
 
-The latest run, inside the eval (`eval/results/20261221T145623Z/report.md`): 8 LLM calls, 3 tool calls
-(check_coverage once, validate_risks twice, no failures), 101,244 tokens, 41.6 minutes, $0. The Architecte
-needed one call; the Critique was slowest (5 calls, p50 6.8 min). Two `format_fallback` and two
-`validation_retry` events were absorbed.
+The 3-run eval (`eval/results/20261221T184804Z/report.md`), full pipeline: 28 LLM calls and 5 tool calls
+(check_coverage 3, validate_risks 2, no failures) over 3 runs, about 93,600 tokens and 32 minutes per run, $0.
+The Extracteur had the slowest calls (p50 3.9 min); the Critique made the most (13). Twelve `format_fallback`
+and twelve `validation_retry` events were absorbed without a failed run.
 
 ## Evaluation
 
@@ -147,22 +147,25 @@ The harness writes `eval/results/<timestamp>/report.md` and `results.json`:
   matched by embedding similarity with an LLM tie-break for borderline pairs, one to one;
 - **precision**, both grounded (quote found in the RFP) and against the ground truth;
 - **LLM-as-judge** scores on a fixed rubric (`prompts/judge.md`), from a different model
-  family, calibrated against hand scores;
+  family (it can be checked against your own scores with `rfp-agent calibrate`; not done yet);
 - **variance** across repeat runs, in scores and in requirement overlap between runs;
 - **baselines**: the same pipeline without tools, and a single prompt with no agents;
 - **traceable share**, schema-validity rate, and the token/latency/cost tables per configuration.
 
-Sample result, `eval/results/20261221T145623Z/` (full pipeline, 1 run, no judge, qwen3:8b):
+Sample result, [`eval/results/20261221T184804Z/report.md`](eval/results/20261221T184804Z/report.md)
+(3 runs per configuration, judge on, qwen3:8b; values are mean ± standard deviation):
 
-| Metric | Value |
-|---|---|
-| Recall vs ground truth | 77% (34 of 44) |
-| Precision, grounded | 100% (no invented requirements) |
-| Precision vs ground truth | 83% |
-| Valid runs | 1 of 1 |
-| Tokens, wall time, cost | 101,244 · 41.6 min · $0 |
+| Config | Valid runs | Recall | Precision (grounded) | Precision (vs GT) | Judge (1-5) | Run overlap | Tokens/run | Wall/run |
+|---|---|---|---|---|---|---|---|---|
+| full pipeline | 3 of 3 | 73% ± 3% | 100% ± 0% | 87% ± 3% | 4.20 ± 0.00 | 0.82 ± 0.13 | 93,646 | 32 min |
+| no tools | 0 of 3 | n/a | n/a | n/a | n/a | n/a | 40,338 | 13 min |
+| single prompt | 0 of 3 | n/a | n/a | n/a | n/a | n/a | 77,086 | n/a |
 
-The misses were all 4 implicit requirements in the ground truth and 6 functional ones.
+- The full pipeline produced a valid summary in every run, with no invented requirements.
+- Run overlap is the share of extracted requirements two runs have in common (Jaccard).
+- Every run missed the same 9 ground-truth items: all 4 implicit requirements and 5 functional ones.
+- Both baselines failed every run at the schema check (no valid output after 5 attempts); see DECISIONS.md.
+- An earlier single-run result is in [`eval/results/20261221T145623Z/`](eval/results/20261221T145623Z/report.md).
 
 To evaluate another RFP, write its answer key (same format, naming the RFP in `"rfp"`)
 and run `rfp-agent eval --ground-truth eval/ground_truth_<name>.json`.
@@ -206,7 +209,7 @@ suite needs no LLM and runs in a few seconds.
 | Working app | [`rfp_agent/`](rfp_agent/), run instructions in [How to run](#how-to-run) |
 | Prompt assets with notes | [`prompts/`](prompts/), [`prompts/NOTES.md`](prompts/NOTES.md) |
 | Evaluation harness | [`eval/`](eval/), answer key [`eval/ground_truth.json`](eval/ground_truth.json) |
-| Sample eval results | [`eval/results/20261221T145623Z/report.md`](eval/results/20261221T145623Z/report.md) |
+| Sample eval results | [`eval/results/20261221T184804Z/report.md`](eval/results/20261221T184804Z/report.md) (3 runs per configuration) |
 | Sample output | [`outputs/sample/summary.md`](outputs/sample/summary.md), [`summary.json`](outputs/sample/summary.json) |
 | Observability | [`outputs/sample/trace.jsonl`](outputs/sample/trace.jsonl), see [Observability](#observability) |
 | DECISIONS.md | [DECISIONS.md](DECISIONS.md) |
