@@ -143,6 +143,18 @@ The harness writes `eval/results/<timestamp>/report.md` and `results.json`:
 - **baselines**: the same pipeline without tools, and a single prompt with no agents;
 - **traceable share**, schema-validity rate, and the token/latency/cost tables per configuration.
 
+Sample result, `eval/results/20261221T145623Z/` (full pipeline, 1 run, no judge, qwen3:8b):
+
+| Metric | Value |
+|---|---|
+| Recall vs ground truth | 77% (34 of 44) |
+| Precision, grounded | 100% (no invented requirements) |
+| Precision vs ground truth | 83% |
+| Valid runs | 1 of 1 |
+| Tokens, wall time, cost | 101,244 · 41.6 min · $0 |
+
+The misses were all 4 implicit requirements in the ground truth and 6 functional ones.
+
 To evaluate another RFP, write its answer key (same format, naming the RFP in `"rfp"`)
 and run `rfp-agent eval --ground-truth eval/ground_truth_<name>.json`.
 
