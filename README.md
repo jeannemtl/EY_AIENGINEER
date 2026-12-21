@@ -97,7 +97,8 @@ The report is written to `eval/results/<timestamp>/report.md`.
 
 **7. Optional: open the dashboard** to see the eval results and any run's trace as charts.
 It only reads files, so it works on the committed sample results without running anything.
-It adds nothing new: every result is already in `report.md`, `summary.md` and `rfp-agent trace` without it.
+It adds nothing new. Without it, `rfp-agent run` already writes every result to `outputs/runs/<run_id>/`
+(table below), and `rfp-agent eval` writes `eval/results/<timestamp>/report.md`.
 
 ```bash
 pip install streamlit==1.69.0
