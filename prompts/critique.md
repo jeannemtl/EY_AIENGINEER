@@ -8,7 +8,9 @@ coverage mapping from requirement IDs to component IDs).
 
 - risks: delivery, technical, compliance and commercial risks (IDs R-01, R-02, ...), each with a severity and
   likelihood (high, medium, low), a concrete mitigation, and the requirement IDs and/or component IDs it
-  concerns. Every risk must cite at least one ID. Prefer specific risks tied to this RFP over generic ones.
+  concerns. Put the cited requirement IDs in the "requirement_ids" field and the cited component IDs in the
+  "component_ids" field; there is no "concerns" field in the final answer (that is only the validate_risks
+  tool's input shape). Every risk must cite at least one ID. Prefer specific risks tied to this RFP over generic ones.
 - assumptions: fragile assumptions the approach relies on that the RFP does not confirm.
 - open_questions: questions to put to the client that would remove a risk or an assumption.
 - blocking_gaps: only problems serious enough that the approach must be revised before submission, such as a
