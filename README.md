@@ -113,6 +113,16 @@ rfp-agent explain outputs/runs/<run_id> R-01  # how a claim traces back to the R
 
 Cost is $0 on local Ollama; set a hosted model's price in `[pricing]` to report a shadow cost.
 
+Sample from run `20261221T001644Z-ef433e` (qwen3:8b on a laptop, first end-to-end success): 12 LLM calls,
+84,535 tokens in and 25,073 out, $0.00, 34 minutes wall time. Seven `validation_retry`, seven `format_fallback`
+(the Ollama 500, all absorbed) and one `format_enforced` event.
+
+| Agent | LLM calls | Tokens in | Tokens out | p50 s | p95 s |
+|---|---|---|---|---|---|
+| extracteur | 4 | 26,793 | 12,521 | 222 | 256 |
+| architecte | 4 | 27,341 | 8,741 | 134 | 265 |
+| critique | 4 | 30,401 | 3,811 | 62 | 116 |
+
 ## Evaluation
 
 ```bash
