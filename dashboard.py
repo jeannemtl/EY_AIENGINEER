@@ -1,6 +1,6 @@
 """Metrics dashboard (stretch goal): reads the files the eval and the pipeline already write.
 
-    pip install -e ".[dashboard]"
+    pip install streamlit==1.69.0
     streamlit run dashboard.py
 
 Nothing here calls a model. Page 1 reads eval/results/<timestamp>/results.json; page 2 reads any

@@ -79,6 +79,14 @@ It prints the run folder at the end. Open `outputs/runs/<run_id>/summary.md` to 
 To see a result without running anything, read [outputs/sample/summary.md](outputs/sample/summary.md)
 (run 2680b3: 41 requirements, 18 components, 41 of 41 mapped, 30 risks).
 
+**5. Optional: open the dashboard** to see the eval results and any run's trace as charts.
+It only reads files, so it works on the committed sample results without running anything:
+
+```bash
+pip install streamlit==1.69.0
+streamlit run dashboard.py                      # opens http://localhost:8501
+```
+
 **5. Look inside the run:**
 
 ```bash
@@ -117,12 +125,7 @@ rfp-agent explain outputs/runs/<run_id> R-01  # how a claim traces back to the R
 
 Cost is $0 on local Ollama; set a hosted model's price in `[pricing]` to report a shadow cost.
 
-A small Streamlit dashboard shows the same eval results and traces as charts (stretch goal):
-
-```bash
-pip install -e ".[dashboard]"
-streamlit run dashboard.py
-```
+The same numbers are shown as charts in the Streamlit dashboard (`streamlit run dashboard.py`, see How to run, step 5).
 
 Sample from run `20261221T001644Z-ef433e` (qwen3:8b on a laptop, first end-to-end success; the second,
 `3393ce`, took 40 minutes with 92,763 tokens in and 30,115 out): 12 LLM calls,
