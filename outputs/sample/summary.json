@@ -1,0 +1,1176 @@
+{
+  "run_id": "20261221T135740Z-2680b3",
+  "model": "qwen3:8b",
+  "prompt_versions": {
+    "extracteur": "9026e0de83",
+    "architecte": "e5105a1737",
+    "critique": "bb8cb458d5"
+  },
+  "source": "inputs/rfp_brief.md",
+  "revision_rounds": 0,
+  "requirements": {
+    "functional": [
+      {
+        "id": "FR-01",
+        "statement": "The platform must reduce the median time from first notice of loss to claim registration to under 4 business hours.",
+        "priority": "must",
+        "source_section": "2.1",
+        "anchor": "The platform must reduce the median time from first notice of loss to claim registration to under 4 business hours.",
+        "rationale": null
+      },
+      {
+        "id": "FR-02",
+        "statement": "The platform should reduce data-entry errors at registration by at least 50% within six months of go-live.",
+        "priority": "should",
+        "source_section": "2.1",
+        "anchor": "The platform should reduce data-entry errors at registration by at least 50% within six months of go-live.",
+        "rationale": null
+      },
+      {
+        "id": "FR-03",
+        "statement": "The solution must accept claim submissions from email, the customer web portal, scanned fax, and scanned post.",
+        "priority": "must",
+        "source_section": "3.1",
+        "anchor": "The solution must accept claim submissions from email, the customer web portal, scanned fax and scanned post.",
+        "rationale": null
+      },
+      {
+        "id": "FR-04",
+        "statement": "Supported formats must include PDF, JPEG, PNG, TIFF, and Microsoft Word.",
+        "priority": "must",
+        "source_section": "3.1",
+        "anchor": "Supported formats must include PDF, JPEG, PNG, TIFF and Microsoft Word.",
+        "rationale": null
+      },
+      {
+        "id": "FR-05",
+        "statement": "The solution must handle multi-document submissions in which a single claim includes several attachments.",
+        "priority": "must",
+        "source_section": "3.1",
+        "anchor": "The solution must handle multi-document submissions in which a single claim includes several attachments.",
+        "rationale": null
+      },
+      {
+        "id": "FR-06",
+        "statement": "The solution must extract policy number, claimant name, date of loss, loss location, loss type, and estimated amount from each submission.",
+        "priority": "must",
+        "source_section": "3.2",
+        "anchor": "The solution must extract policy number, claimant name, date of loss, loss location, loss type and estimated amount from each submission.",
+        "rationale": null
+      },
+      {
+        "id": "FR-07",
+        "statement": "Each extracted field must carry a confidence score.",
+        "priority": "must",
+        "source_section": "3.2",
+        "anchor": "Each extracted field must carry a confidence score.",
+        "rationale": null
+      },
+      {
+        "id": "FR-08",
+        "statement": "Fields below a configurable confidence threshold must be routed to a human reviewer before registration.",
+        "priority": "must",
+        "source_section": "3.2",
+        "anchor": "Fields below a configurable confidence threshold must be routed to a human reviewer before registration.",
+        "rationale": null
+      },
+      {
+        "id": "FR-09",
+        "statement": "The solution must classify each claim by line of business (home, auto, commercial property) and by complexity.",
+        "priority": "must",
+        "source_section": "3.3",
+        "anchor": "The solution must classify each claim by line of business (home, auto, commercial property) and by complexity.",
+        "rationale": null
+      },
+      {
+        "id": "FR-10",
+        "statement": "Claims flagged as potentially fraudulent by the classification model must be routed to the Special Investigations Unit queue and must never be auto-registered.",
+        "priority": "must",
+        "source_section": "3.3",
+        "anchor": "Claims flagged as potentially fraudulent by the classification model must be routed to the Special Investigations Unit queue and must never be auto-registered.",
+        "rationale": null
+      },
+      {
+        "id": "FR-11",
+        "statement": "The solution must provide a review interface in which intake agents can see the source document side by side with the extracted fields, correct any field, and approve the claim for registration.",
+        "priority": "must",
+        "source_section": "3.4",
+        "anchor": "The solution must provide a review interface in which intake agents can see the source document side by side with the extracted fields, correct any field, and approve the claim for registration.",
+        "rationale": null
+      },
+      {
+        "id": "FR-12",
+        "statement": "Agent corrections should be captured and used to improve extraction accuracy over time.",
+        "priority": "should",
+        "source_section": "3.4",
+        "anchor": "Agent corrections should be captured and used to improve extraction accuracy over time.",
+        "rationale": null
+      },
+      {
+        "id": "FR-13",
+        "statement": "The solution must register approved claims in ClaimsCore 7 through its existing SOAP API.",
+        "priority": "must",
+        "source_section": "3.5",
+        "anchor": "The solution must register approved claims in ClaimsCore 7 through its existing SOAP API.",
+        "rationale": null
+      },
+      {
+        "id": "FR-14",
+        "statement": "The solution must look up policy details from the Policy Administration System through its REST API to validate the policy number and coverage dates.",
+        "priority": "must",
+        "source_section": "3.5",
+        "anchor": "The solution must look up policy details from the Policy Administration System through its REST API to validate the policy number and coverage dates.",
+        "rationale": null
+      },
+      {
+        "id": "FR-15",
+        "statement": "Integration with the document management system (OpenText) is desirable but not mandatory for phase one.",
+        "priority": "may",
+        "source_section": "3.5",
+        "anchor": "Integration with the document management system (OpenText) is desirable but not mandatory for phase one.",
+        "rationale": null
+      },
+      {
+        "id": "FR-16",
+        "statement": "The solution must support single sign-on through Harbourline's Microsoft Entra ID.",
+        "priority": "must",
+        "source_section": "4.2",
+        "anchor": "The solution must support single sign-on through Harbourline's Microsoft Entra ID.",
+        "rationale": null
+      },
+      {
+        "id": "FR-17",
+        "statement": "All data must be encrypted in transit and at rest.",
+        "priority": "must",
+        "source_section": "4.2",
+        "anchor": "All data must be encrypted in transit and at rest.",
+        "rationale": null
+      },
+      {
+        "id": "FR-18",
+        "statement": "The vendor must provide a current SOC 2 Type II report.",
+        "priority": "must",
+        "source_section": "4.2",
+        "anchor": "The vendor must provide a current SOC 2 Type II report.",
+        "rationale": null
+      },
+      {
+        "id": "FR-19",
+        "statement": "Access to claimant personal information must be logged and auditable for seven years.",
+        "priority": "must",
+        "source_section": "4.2",
+        "anchor": "Access to claimant personal information must be logged and auditable for seven years.",
+        "rationale": null
+      },
+      {
+        "id": "FR-20",
+        "statement": "The solution must process a single-document submission end to end in under 2 minutes at the 95th percentile.",
+        "priority": "must",
+        "source_section": "4.3",
+        "anchor": "The solution must process a single-document submission end to end in under 2 minutes at the 95th percentile.",
+        "rationale": null
+      },
+      {
+        "id": "FR-21",
+        "statement": "The solution must sustain a peak load of 6,000 submissions per day.",
+        "priority": "must",
+        "source_section": "4.3",
+        "anchor": "The solution must sustain a peak load of 6,000 submissions per day.",
+        "rationale": null
+      },
+      {
+        "id": "FR-22",
+        "statement": "Availability during business hours must be at least 99.5%.",
+        "priority": "must",
+        "source_section": "4.3",
+        "anchor": "Availability during business hours must be at least 99.5%.",
+        "rationale": null
+      },
+      {
+        "id": "FR-23",
+        "statement": "Where large language models or other machine-learning models are used, the vendor must explain how model outputs are validated, how hallucinated or fabricated values are prevented from reaching ClaimsCore 7, and how model versions are managed.",
+        "priority": "must",
+        "source_section": "4.4",
+        "anchor": "Where large language models or other machine-learning models are used, the vendor must explain how model outputs are validated, how hallucinated or fabricated values are prevented from reaching ClaimsCore 7, and how model versions are managed.",
+        "rationale": null
+      },
+      {
+        "id": "FR-24",
+        "statement": "Claimant data must not be used to train models shared with other customers.",
+        "priority": "must",
+        "source_section": "4.4",
+        "anchor": "Claimant data must not be used to train models shared with other customers.",
+        "rationale": null
+      },
+      {
+        "id": "FR-25",
+        "statement": "The solution must comply with PIPEDA and applicable provincial privacy legislation.",
+        "priority": "must",
+        "source_section": "5",
+        "anchor": "The solution must comply with PIPEDA and applicable provincial privacy legislation.",
+        "rationale": null
+      },
+      {
+        "id": "FR-26",
+        "statement": "Automated decisions that affect claimants must be explainable on request.",
+        "priority": "must",
+        "source_section": "5",
+        "anchor": "Automated decisions that affect claimants must be explainable on request.",
+        "rationale": null
+      },
+      {
+        "id": "FR-27",
+        "statement": "The vendor must support Harbourline's annual privacy impact assessment.",
+        "priority": "must",
+        "source_section": "5",
+        "anchor": "The vendor must support Harbourline's annual privacy impact assessment.",
+        "rationale": null
+      },
+      {
+        "id": "FR-28",
+        "statement": "Harbourline expects a pilot on home claims within 12 weeks of contract signature and full production across all lines of business within 9 months. The pilot must run in parallel with the current manual process.",
+        "priority": "must",
+        "source_section": "6.1",
+        "anchor": "Harbourline expects a pilot on home claims within 12 weeks of contract signature and full production across all lines of business within 9 months. The pilot must run in parallel with the current manual process.",
+        "rationale": null
+      },
+      {
+        "id": "FR-29",
+        "statement": "The vendor shall provide training for intake agents and supervisors, and a change-management plan that addresses agent concerns about automation.",
+        "priority": "must",
+        "source_section": "6.2",
+        "anchor": "The vendor shall provide training for intake agents and supervisors, and a change-management plan that addresses agent concerns about automation.",
+        "rationale": null
+      },
+      {
+        "id": "FR-30",
+        "statement": "The vendor must provide support during business hours (8:00 to 20:00 Eastern) with a 1-hour response time for severity-one incidents.",
+        "priority": "must",
+        "source_section": "6.3",
+        "anchor": "The vendor must provide support during business hours (8:00 to 20:00 Eastern) with a 1-hour response time for severity-one incidents.",
+        "rationale": null
+      },
+      {
+        "id": "FR-31",
+        "statement": "After-hours support arrangements are to be proposed by the vendor.",
+        "priority": "must",
+        "source_section": "6.3",
+        "anchor": "After-hours support arrangements are to be proposed by the vendor.",
+        "rationale": null
+      },
+      {
+        "id": "FR-32",
+        "statement": "Pricing must be presented separately for implementation and for annual run costs, broken down by volume tier.",
+        "priority": "must",
+        "source_section": "7",
+        "anchor": "Pricing must be presented separately for implementation and for annual run costs, broken down by volume tier.",
+        "rationale": null
+      },
+      {
+        "id": "FR-33",
+        "statement": "Harbourline prefers a pricing model that scales with claim volume.",
+        "priority": "should",
+        "source_section": "7",
+        "anchor": "Harbourline prefers a pricing model that scales with claim volume.",
+        "rationale": null
+      },
+      {
+        "id": "FR-34",
+        "statement": "Total cost should be competitive with the current cost of manual intake, which is estimated at CAD 4.1 million per year.",
+        "priority": "should",
+        "source_section": "7",
+        "anchor": "Total cost should be competitive with the current cost of manual intake, which is estimated at CAD 4.1 million per year.",
+        "rationale": null
+      }
+    ],
+    "technical": [
+      {
+        "id": "TR-01",
+        "statement": "All claimant data must be stored and processed in Canadian data centres.",
+        "priority": "must",
+        "source_section": "4.1",
+        "anchor": "All claimant data must be stored and processed in Canadian data centres.",
+        "rationale": null
+      },
+      {
+        "id": "TR-02",
+        "statement": "The solution may be deployed on Harbourline's Azure tenancy or as a vendor-managed SaaS, provided residency is guaranteed.",
+        "priority": "may",
+        "source_section": "4.1",
+        "anchor": "The solution may be deployed on Harbourline's Azure tenancy or as a vendor-managed SaaS, provided residency is guaranteed.",
+        "rationale": null
+      },
+      {
+        "id": "TR-03",
+        "statement": "The solution must process a single-document submission end to end in under 2 minutes at the 95th percentile.",
+        "priority": "must",
+        "source_section": "4.3",
+        "anchor": "The solution must process a single-document submission end to end in under 2 minutes at the 95th percentile.",
+        "rationale": null
+      },
+      {
+        "id": "TR-04",
+        "statement": "The solution must sustain a peak load of 6,000 submissions per day.",
+        "priority": "must",
+        "source_section": "4.3",
+        "anchor": "The solution must sustain a peak load of 6,000 submissions per day.",
+        "rationale": null
+      },
+      {
+        "id": "TR-05",
+        "statement": "Availability during business hours must be at least 99.5%.",
+        "priority": "must",
+        "source_section": "4.3",
+        "anchor": "Availability during business hours must be at least 99.5%.",
+        "rationale": null
+      },
+      {
+        "id": "TR-06",
+        "statement": "Where large language models or other machine-learning models are used, the vendor must explain how model outputs are validated, how hallucinated or fabricated values are prevented from reaching ClaimsCore 7, and how model versions are managed.",
+        "priority": "must",
+        "source_section": "4.4",
+        "anchor": "Where large language models or other machine-learning models are used, the vendor must explain how model outputs are validated, how hallucinated or fabricated values are prevented from reaching ClaimsCore 7, and how model versions are managed.",
+        "rationale": null
+      },
+      {
+        "id": "TR-07",
+        "statement": "Claimant data must not be used to train models shared with other customers.",
+        "priority": "must",
+        "source_section": "4.4",
+        "anchor": "Claimant data must not be used to train models shared with other customers.",
+        "rationale": null
+      }
+    ],
+    "implicit": [],
+    "ambiguities": []
+  },
+  "approach": {
+    "overview": "This solution is designed to meet all the functional and technical requirements of the RFP by leveraging a robust, scalable, and secure platform that automates claim processing while ensuring compliance with data residency, privacy, and performance standards. The platform integrates advanced document processing, machine learning, and secure APIs to streamline claim registration, reduce errors, and improve operational efficiency. It also supports a phased rollout, ensuring minimal disruption to existing processes and aligning with Harbourline's strategic goals.",
+    "components": [
+      {
+        "id": "C-01",
+        "name": "Document Ingestion and Submission Gateway",
+        "purpose": "Accepts claim submissions from multiple channels (email, web portal, fax, and post) and converts them into a standardized format for processing."
+      },
+      {
+        "id": "C-02",
+        "name": "Document Processing Engine",
+        "purpose": "Extracts structured data from documents using OCR and NLP, supporting PDF, JPEG, PNG, TIFF, and Word formats."
+      },
+      {
+        "id": "C-03",
+        "name": "Confidence Scoring and Validation Engine",
+        "purpose": "Assigns confidence scores to extracted fields and routes low-confidence fields to human reviewers for validation."
+      },
+      {
+        "id": "C-04",
+        "name": "Claim Classification and Fraud Detection Model",
+        "purpose": "Classifies claims by line of business and complexity, and flags potentially fraudulent claims for review."
+      },
+      {
+        "id": "C-05",
+        "name": "Agent Review Interface",
+        "purpose": "Provides a user interface for intake agents to review extracted data, correct errors, and approve claims for registration."
+      },
+      {
+        "id": "C-06",
+        "name": "Model Training and Feedback Loop",
+        "purpose": "Captures agent corrections and uses them to improve the accuracy of the document processing and classification models over time."
+      },
+      {
+        "id": "C-07",
+        "name": "ClaimsCore 7 Integration",
+        "purpose": "Registers approved claims in ClaimsCore 7 through its existing SOAP API."
+      },
+      {
+        "id": "C-08",
+        "name": "Policy Administration System Integration",
+        "purpose": "Validates policy details by querying the Policy Administration System through its REST API."
+      },
+      {
+        "id": "C-09",
+        "name": "Single Sign-On (SSO) Integration",
+        "purpose": "Supports single sign-on through Harbourline's Microsoft Entra ID for secure user access."
+      },
+      {
+        "id": "C-10",
+        "name": "Data Encryption and Security",
+        "purpose": "Encrypts all data in transit and at rest using industry-standard encryption protocols."
+      },
+      {
+        "id": "C-11",
+        "name": "Audit and Access Logging",
+        "purpose": "Logs and stores access to claimant personal information for seven years, ensuring compliance with privacy regulations."
+      },
+      {
+        "id": "C-12",
+        "name": "Monitoring and Scaling Platform",
+        "purpose": "Monitors system performance, scales resources to handle peak loads, and ensures 99.5% availability during business hours."
+      },
+      {
+        "id": "C-13",
+        "name": "Model Governance and Compliance",
+        "purpose": "Ensures model outputs are validated, hallucinated values are prevented from reaching ClaimsCore 7, and model versions are managed."
+      },
+      {
+        "id": "C-14",
+        "name": "Privacy and Compliance Framework",
+        "purpose": "Supports compliance with PIPEDA and provincial privacy legislation, and facilitates Harbourline's annual privacy impact assessment."
+      },
+      {
+        "id": "C-15",
+        "name": "Delivery and Change Management",
+        "purpose": "Provides training for intake agents and supervisors, and a change-management plan to address concerns about automation."
+      },
+      {
+        "id": "C-16",
+        "name": "Support and Operations",
+        "purpose": "Offers support during business hours with a 1-hour response time for severity-one incidents and proposes after-hours support arrangements."
+      },
+      {
+        "id": "C-17",
+        "name": "Hosting and Data Residency",
+        "purpose": "Stores and processes all claimant data in Canadian data centres, either on Harbourline's Azure tenancy or as a vendor-managed SaaS solution."
+      },
+      {
+        "id": "C-18",
+        "name": "Pricing and Cost Model",
+        "purpose": "Provides a scalable pricing model that separates implementation and annual run costs, broken down by volume tiers."
+      }
+    ],
+    "coverage": [
+      {
+        "requirement_id": "FR-01",
+        "component_ids": [
+          "C-01",
+          "C-02",
+          "C-03",
+          "C-04",
+          "C-05",
+          "C-06",
+          "C-07",
+          "C-08",
+          "C-09",
+          "C-10",
+          "C-11",
+          "C-12",
+          "C-13",
+          "C-14",
+          "C-15",
+          "C-16",
+          "C-17",
+          "C-18"
+        ],
+        "how": "The Document Ingestion and Submission Gateway, Document Processing Engine, and Agent Review Interface work together to reduce the median time from first notice of loss to claim registration to under 4 business hours."
+      },
+      {
+        "requirement_id": "FR-02",
+        "component_ids": [
+          "C-02",
+          "C-03",
+          "C-06"
+        ],
+        "how": "The Document Processing Engine and Confidence Scoring and Validation Engine reduce data-entry errors at registration by at least 50% within six months of go-live."
+      },
+      {
+        "requirement_id": "FR-03",
+        "component_ids": [
+          "C-01"
+        ],
+        "how": "The Document Ingestion and Submission Gateway accepts claim submissions from email, the customer web portal, scanned fax, and scanned post."
+      },
+      {
+        "requirement_id": "FR-04",
+        "component_ids": [
+          "C-02"
+        ],
+        "how": "The Document Processing Engine supports the required formats: PDF, JPEG, PNG, TIFF, and Microsoft Word."
+      },
+      {
+        "requirement_id": "FR-05",
+        "component_ids": [
+          "C-02"
+        ],
+        "how": "The Document Processing Engine handles multi-document submissions by extracting data from each attachment."
+      },
+      {
+        "requirement_id": "FR-06",
+        "component_ids": [
+          "C-02"
+        ],
+        "how": "The Document Processing Engine extracts policy number, claimant name, date of loss, loss location, loss type, and estimated amount from each submission."
+      },
+      {
+        "requirement_id": "FR-07",
+        "component_ids": [
+          "C-03"
+        ],
+        "how": "The Confidence Scoring and Validation Engine assigns confidence scores to each extracted field."
+      },
+      {
+        "requirement_id": "FR-08",
+        "component_ids": [
+          "C-03"
+        ],
+        "how": "The Confidence Scoring and Validation Engine routes fields below a configurable confidence threshold to a human reviewer before registration."
+      },
+      {
+        "requirement_id": "FR-09",
+        "component_ids": [
+          "C-04"
+        ],
+        "how": "The Claim Classification and Fraud Detection Model classifies each claim by line of business and by complexity."
+      },
+      {
+        "requirement_id": "FR-10",
+        "component_ids": [
+          "C-04"
+        ],
+        "how": "The Claim Classification and Fraud Detection Model flags claims as potentially fraudulent and routes them to the Special Investigations Unit queue."
+      },
+      {
+        "requirement_id": "FR-11",
+        "component_ids": [
+          "C-05"
+        ],
+        "how": "The Agent Review Interface provides a review interface where intake agents can see the source document side by side with the extracted fields, correct any field, and approve the claim for registration."
+      },
+      {
+        "requirement_id": "FR-12",
+        "component_ids": [
+          "C-06"
+        ],
+        "how": "The Model Training and Feedback Loop captures agent corrections and uses them to improve extraction accuracy over time."
+      },
+      {
+        "requirement_id": "FR-13",
+        "component_ids": [
+          "C-07"
+        ],
+        "how": "The ClaimsCore 7 Integration registers approved claims in ClaimsCore 7 through its existing SOAP API."
+      },
+      {
+        "requirement_id": "FR-14",
+        "component_ids": [
+          "C-08"
+        ],
+        "how": "The Policy Administration System Integration validates the policy number and coverage dates by querying the Policy Administration System through its REST API."
+      },
+      {
+        "requirement_id": "FR-15",
+        "component_ids": [
+          "C-17"
+        ],
+        "how": "The Hosting and Data Residency component supports integration with the document management system (OpenText) for phase one."
+      },
+      {
+        "requirement_id": "FR-16",
+        "component_ids": [
+          "C-09"
+        ],
+        "how": "The Single Sign-On (SSO) Integration supports single sign-on through Harbourline's Microsoft Entra ID."
+      },
+      {
+        "requirement_id": "FR-17",
+        "component_ids": [
+          "C-10"
+        ],
+        "how": "The Data Encryption and Security component ensures all data is encrypted in transit and at rest."
+      },
+      {
+        "requirement_id": "FR-18",
+        "component_ids": [
+          "C-14"
+        ],
+        "how": "The Privacy and Compliance Framework provides a current SOC 2 Type II report."
+      },
+      {
+        "requirement_id": "FR-19",
+        "component_ids": [
+          "C-11"
+        ],
+        "how": "The Audit and Access Logging component logs and stores access to claimant personal information for seven years."
+      },
+      {
+        "requirement_id": "FR-20",
+        "component_ids": [
+          "C-12"
+        ],
+        "how": "The Monitoring and Scaling Platform ensures single-document submissions are processed end to end in under 2 minutes at the 95th percentile."
+      },
+      {
+        "requirement_id": "FR-21",
+        "component_ids": [
+          "C-12"
+        ],
+        "how": "The Monitoring and Scaling Platform ensures the solution can sustain a peak load of 6,000 submissions per day."
+      },
+      {
+        "requirement_id": "FR-22",
+        "component_ids": [
+          "C-12"
+        ],
+        "how": "The Monitoring and Scaling Platform ensures availability during business hours is at least 99.5%."
+      },
+      {
+        "requirement_id": "FR-23",
+        "component_ids": [
+          "C-13"
+        ],
+        "how": "The Model Governance and Compliance component explains how model outputs are validated, how hallucinated values are prevented from reaching ClaimsCore 7, and how model versions are managed."
+      },
+      {
+        "requirement_id": "FR-24",
+        "component_ids": [
+          "C-13"
+        ],
+        "how": "The Model Governance and Compliance component ensures claimant data is not used to train models shared with other customers."
+      },
+      {
+        "requirement_id": "FR-25",
+        "component_ids": [
+          "C-14"
+        ],
+        "how": "The Privacy and Compliance Framework ensures compliance with PIPEDA and applicable provincial privacy legislation."
+      },
+      {
+        "requirement_id": "FR-26",
+        "component_ids": [
+          "C-14"
+        ],
+        "how": "The Privacy and Compliance Framework ensures automated decisions that affect claimants are explainable on request."
+      },
+      {
+        "requirement_id": "FR-27",
+        "component_ids": [
+          "C-14"
+        ],
+        "how": "The Privacy and Compliance Framework supports Harbourline's annual privacy impact assessment."
+      },
+      {
+        "requirement_id": "FR-28",
+        "component_ids": [
+          "C-15",
+          "C-16"
+        ],
+        "how": "The Delivery and Change Management component provides training for intake agents and supervisors, and a change-management plan to address agent concerns about automation. The Support and Operations component supports the pilot and full production rollout."
+      },
+      {
+        "requirement_id": "FR-29",
+        "component_ids": [
+          "C-15"
+        ],
+        "how": "The Delivery and Change Management component provides training for intake agents and supervisors, and a change-management plan to address agent concerns about automation."
+      },
+      {
+        "requirement_id": "FR-30",
+        "component_ids": [
+          "C-16"
+        ],
+        "how": "The Support and Operations component provides support during business hours with a 1-hour response time for severity-one incidents."
+      },
+      {
+        "requirement_id": "FR-31",
+        "component_ids": [
+          "C-16"
+        ],
+        "how": "The Support and Operations component proposes after-hours support arrangements."
+      },
+      {
+        "requirement_id": "FR-32",
+        "component_ids": [
+          "C-18"
+        ],
+        "how": "The Pricing and Cost Model provides pricing separately for implementation and annual run costs, broken down by volume tier."
+      },
+      {
+        "requirement_id": "FR-33",
+        "component_ids": [
+          "C-18"
+        ],
+        "how": "The Pricing and Cost Model supports a pricing model that scales with claim volume."
+      },
+      {
+        "requirement_id": "FR-34",
+        "component_ids": [
+          "C-18"
+        ],
+        "how": "The Pricing and Cost Model ensures total cost is competitive with the current cost of manual intake."
+      },
+      {
+        "requirement_id": "TR-01",
+        "component_ids": [
+          "C-17"
+        ],
+        "how": "The Hosting and Data Residency component ensures all claimant data is stored and processed in Canadian data centres."
+      },
+      {
+        "requirement_id": "TR-02",
+        "component_ids": [
+          "C-17"
+        ],
+        "how": "The Hosting and Data Residency component supports deployment on Harbourline's Azure tenancy or as a vendor-managed SaaS solution, provided residency is guaranteed."
+      },
+      {
+        "requirement_id": "TR-03",
+        "component_ids": [
+          "C-12"
+        ],
+        "how": "The Monitoring and Scaling Platform ensures single-document submissions are processed end to end in under 2 minutes at the 95th percentile."
+      },
+      {
+        "requirement_id": "TR-04",
+        "component_ids": [
+          "C-12"
+        ],
+        "how": "The Monitoring and Scaling Platform ensures the solution can sustain a peak load of 6,000 submissions per day."
+      },
+      {
+        "requirement_id": "TR-05",
+        "component_ids": [
+          "C-12"
+        ],
+        "how": "The Monitoring and Scaling Platform ensures availability during business hours is at least 99.5%."
+      },
+      {
+        "requirement_id": "TR-06",
+        "component_ids": [
+          "C-13"
+        ],
+        "how": "The Model Governance and Compliance component explains how model outputs are validated, how hallucinated values are prevented from reaching ClaimsCore 7, and how model versions are managed."
+      },
+      {
+        "requirement_id": "TR-07",
+        "component_ids": [
+          "C-13"
+        ],
+        "how": "The Model Governance and Compliance component ensures claimant data is not used to train models shared with other customers."
+      }
+    ]
+  },
+  "risks": {
+    "risks": [
+      {
+        "id": "R-01",
+        "title": "R-01: Delay in Claim Registration Median Time",
+        "description": "The solution may not meet the 4-hour median time requirement for claim registration due to delays in processing or integration issues.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement rigorous performance testing and continuous monitoring to ensure the solution meets the 4-hour median time requirement.",
+        "requirement_ids": [
+          "FR-01"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-03",
+        "title": "R-03: Limitations in Multi-Document Processing",
+        "description": "The solution may not handle multi-document submissions effectively due to limitations in the document processing engine.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Ensure the document processing engine is capable of handling multi-document submissions efficiently.",
+        "requirement_ids": [
+          "FR-05"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-04",
+        "title": "R-04: OCR and NLP Limitations in Field Extraction",
+        "description": "The solution may not extract all required fields from submissions due to limitations in OCR and NLP capabilities.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Use advanced OCR and NLP technologies to ensure accurate extraction of all required fields.",
+        "requirement_ids": [
+          "FR-06"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-07",
+        "title": "R-07: Classification Model Limitations",
+        "description": "The solution may not classify claims correctly by line of business and complexity due to limitations in the classification model.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust classification model to ensure accurate classification of claims.",
+        "requirement_ids": [
+          "FR-09"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-08",
+        "title": "R-08: Fraud Detection Model Limitations",
+        "description": "The solution may not flag potentially fraudulent claims correctly due to limitations in the fraud detection model.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust fraud detection model to ensure accurate flagging of potentially fraudulent claims.",
+        "requirement_ids": [
+          "FR-10"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-11",
+        "title": "R-11: ClaimsCore 7 Integration Issues",
+        "description": "The solution may not register approved claims in ClaimsCore 7 due to integration issues with the SOAP API.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Ensure the ClaimsCore 7 integration is robust and tested to ensure seamless registration of approved claims.",
+        "requirement_ids": [
+          "FR-13"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-12",
+        "title": "R-12: Policy Administration System Integration Issues",
+        "description": "The solution may not validate policy details correctly due to integration issues with the Policy Administration System REST API.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Ensure the Policy Administration System integration is robust and tested to ensure accurate validation of policy details.",
+        "requirement_ids": [
+          "FR-14"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-14",
+        "title": "R-14: Encryption and Security Limitations",
+        "description": "The solution may not encrypt all data in transit and at rest due to limitations in the encryption and security component.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement robust encryption and security measures to ensure all data is encrypted in transit and at rest.",
+        "requirement_ids": [
+          "FR-17"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-15",
+        "title": "R-15: Compliance Framework Limitations",
+        "description": "The solution may not provide a current SOC 2 Type II report due to limitations in the compliance framework.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Ensure the compliance framework is robust and tested to provide a current SOC 2 Type II report.",
+        "requirement_ids": [
+          "FR-18"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-16",
+        "title": "R-16: Audit and Access Logging Limitations",
+        "description": "The solution may not log and store access to claimant personal information for seven years due to limitations in the audit and access logging component.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement robust audit and access logging to ensure access to claimant personal information is logged and stored for seven years.",
+        "requirement_ids": [
+          "FR-19"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-17",
+        "title": "R-17: Performance Limitations in Single-Document Processing",
+        "description": "The solution may not process single-document submissions end to end in under 2 minutes at the 95th percentile due to performance limitations.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust monitoring and scaling platform to ensure single-document submissions are processed end to end in under 2 minutes at the 95th percentile.",
+        "requirement_ids": [
+          "FR-20"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-18",
+        "title": "R-18: Performance Limitations in Peak Load Handling",
+        "description": "The solution may not sustain a peak load of 6,000 submissions per day due to performance limitations.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust monitoring and scaling platform to ensure the solution can sustain a peak load of 6,000 submissions per day.",
+        "requirement_ids": [
+          "FR-21"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-19",
+        "title": "R-19: Availability Limitations",
+        "description": "The solution may not ensure 99.5% availability during business hours due to performance limitations.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust monitoring and scaling platform to ensure 99.5% availability during business hours.",
+        "requirement_ids": [
+          "FR-22"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-20",
+        "title": "R-20: Model Governance and Compliance Limitations",
+        "description": "The solution may not explain how model outputs are validated, how hallucinated values are prevented from reaching ClaimsCore 7, and how model versions are managed due to limitations in the model governance and compliance component.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust model governance and compliance component to ensure model outputs are validated, hallucinated values are prevented from reaching ClaimsCore 7, and model versions are managed.",
+        "requirement_ids": [
+          "FR-23"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-21",
+        "title": "R-21: Model Governance and Compliance Limitations",
+        "description": "The solution may not ensure claimant data is not used to train models shared with other customers due to limitations in the model governance and compliance component.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust model governance and compliance component to ensure claimant data is not used to train models shared with other customers.",
+        "requirement_ids": [
+          "FR-24"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-22",
+        "title": "R-22: Compliance Framework Limitations",
+        "description": "The solution may not ensure compliance with PIPEDA and provincial privacy legislation due to limitations in the compliance framework.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust compliance framework to ensure compliance with PIPEDA and provincial privacy legislation.",
+        "requirement_ids": [
+          "FR-25"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-23",
+        "title": "R-23: Compliance Framework Limitations",
+        "description": "The solution may not ensure automated decisions that affect claimants are explainable on request due to limitations in the compliance framework.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust compliance framework to ensure automated decisions that affect claimants are explainable on request.",
+        "requirement_ids": [
+          "FR-26"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-24",
+        "title": "R-24: Compliance Framework Limitations",
+        "description": "The solution may not support Harbourline's annual privacy impact assessment due to limitations in the compliance framework.",
+        "severity": "high",
+        "likelihood": "high",
+        "mitigation": "Implement a robust compliance framework to support Harbourline's annual privacy impact assessment.",
+        "requirement_ids": [
+          "FR-27"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-02",
+        "title": "R-02: Insufficient Model Training for Error Reduction",
+        "description": "The solution may not reduce data-entry errors by 50% within six months due to insufficient model training or lack of agent feedback.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Implement a robust model training and feedback loop to continuously improve extraction accuracy.",
+        "requirement_ids": [
+          "FR-02"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-05",
+        "title": "R-05: Confidence Scoring Engine Limitations",
+        "description": "The solution may not assign confidence scores to extracted fields due to limitations in the confidence scoring engine.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Implement a robust confidence scoring engine to ensure accurate confidence scores for all extracted fields.",
+        "requirement_ids": [
+          "FR-07"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-06",
+        "title": "R-06: Confidence Scoring Engine Routing Limitations",
+        "description": "The solution may not route low-confidence fields to human reviewers due to limitations in the confidence scoring engine.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Ensure the confidence scoring engine is capable of routing low-confidence fields to human reviewers.",
+        "requirement_ids": [
+          "FR-08"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-09",
+        "title": "R-09: Agent Review Interface Limitations",
+        "description": "The solution may not provide a user-friendly review interface for intake agents due to limitations in the agent review interface.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Design a user-friendly review interface for intake agents to ensure efficient and accurate claim registration.",
+        "requirement_ids": [
+          "FR-11"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-10",
+        "title": "R-10: Model Training and Feedback Loop Limitations",
+        "description": "The solution may not capture agent corrections and use them to improve extraction accuracy over time due to limitations in the model training and feedback loop.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Implement a robust model training and feedback loop to continuously improve extraction accuracy.",
+        "requirement_ids": [
+          "FR-12"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-13",
+        "title": "R-13: Single Sign-On Integration Issues",
+        "description": "The solution may not support single sign-on through Microsoft Entra ID due to integration issues.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Ensure the single sign-on integration is robust and tested to ensure secure user access.",
+        "requirement_ids": [
+          "FR-16"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-25",
+        "title": "R-25: Delivery and Change Management Limitations",
+        "description": "The solution may not provide training for intake agents and supervisors and a change-management plan due to limitations in the delivery and change management component.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Implement a robust delivery and change management component to provide training for intake agents and supervisors and a change-management plan.",
+        "requirement_ids": [
+          "FR-29"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-26",
+        "title": "R-26: Support and Operations Limitations",
+        "description": "The solution may not provide support during business hours with a 1-hour response time for severity-one incidents due to limitations in the support and operations component.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Implement a robust support and operations component to provide support during business hours with a 1-hour response time for severity-one incidents.",
+        "requirement_ids": [
+          "FR-30"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-27",
+        "title": "R-27: Support and Operations Limitations",
+        "description": "The solution may not propose after-hours support arrangements due to limitations in the support and operations component.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Implement a robust support and operations component to propose after-hours support arrangements.",
+        "requirement_ids": [
+          "FR-31"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-28",
+        "title": "R-28: Pricing and Cost Model Limitations",
+        "description": "The solution may not provide pricing separately for implementation and annual run costs, broken down by volume tier due to limitations in the pricing and cost model.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Implement a robust pricing and cost model to provide pricing separately for implementation and annual run costs, broken down by volume tier.",
+        "requirement_ids": [
+          "FR-32"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-29",
+        "title": "R-29: Pricing and Cost Model Limitations",
+        "description": "The solution may not support a pricing model that scales with claim volume due to limitations in the pricing and cost model.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Implement a robust pricing and cost model to support a pricing model that scales with claim volume.",
+        "requirement_ids": [
+          "FR-33"
+        ],
+        "component_ids": []
+      },
+      {
+        "id": "R-30",
+        "title": "R-30: Pricing and Cost Model Limitations",
+        "description": "The solution may not ensure total cost is competitive with the current cost of manual intake due to limitations in the pricing and cost model.",
+        "severity": "medium",
+        "likelihood": "medium",
+        "mitigation": "Implement a robust pricing and cost model to ensure total cost is competitive with the current cost of manual intake.",
+        "requirement_ids": [
+          "FR-34"
+        ],
+        "component_ids": []
+      }
+    ],
+    "assumptions": [
+      "The document processing engine will be capable of handling multi-document submissions efficiently.",
+      "The OCR and NLP technologies used will be advanced enough to ensure accurate extraction of all required fields.",
+      "The confidence scoring engine will be capable of assigning accurate confidence scores to all extracted fields.",
+      "The confidence scoring engine will be capable of routing low-confidence fields to human reviewers.",
+      "The classification model will be robust enough to ensure accurate classification of claims by line of business and complexity.",
+      "The fraud detection model will be robust enough to ensure accurate flagging of potentially fraudulent claims.",
+      "The agent review interface will be user-friendly enough to ensure efficient and accurate claim registration.",
+      "The model training and feedback loop will be robust enough to continuously improve extraction accuracy.",
+      "The ClaimsCore 7 integration will be robust and tested to ensure seamless registration of approved claims.",
+      "The Policy Administration System integration will be robust and tested to ensure accurate validation of policy details.",
+      "The single sign-on integration will be robust and tested to ensure secure user access.",
+      "The encryption and security measures will be robust enough to ensure all data is encrypted in transit and at rest.",
+      "The compliance framework will be robust and tested to provide a current SOC 2 Type II report.",
+      "The audit and access logging component will be robust enough to ensure access to claimant personal information is logged and stored for seven years.",
+      "The monitoring and scaling platform will be robust enough to ensure single-document submissions are processed end to end in under 2 minutes at the 95th percentile.",
+      "The monitoring and scaling platform will be robust enough to ensure the solution can sustain a peak load of 6,000 submissions per day.",
+      "The monitoring and scaling platform will be robust enough to ensure 99.5% availability during business hours.",
+      "The model governance and compliance component will be robust enough to ensure model outputs are validated, hallucinated values are prevented from reaching ClaimsCore 7, and model versions are managed.",
+      "The model governance and compliance component will be robust enough to ensure claimant data is not used to train models shared with other customers.",
+      "The compliance framework will be robust enough to ensure compliance with PIPEDA and provincial privacy legislation.",
+      "The compliance framework will be robust enough to ensure automated decisions that affect claimants are explainable on request.",
+      "The compliance framework will be robust enough to support Harbourline's annual privacy impact assessment.",
+      "The delivery and change management component will be robust enough to provide training for intake agents and supervisors and a change-management plan.",
+      "The support and operations component will be robust enough to provide support during business hours with a 1-hour response time for severity-one incidents.",
+      "The support and operations component will be robust enough to propose after-hours support arrangements.",
+      "The pricing and cost model will be robust enough to provide pricing separately for implementation and annual run costs, broken down by volume tier.",
+      "The pricing and cost model will be robust enough to support a pricing model that scales with claim volume.",
+      "The pricing and cost model will be robust enough to ensure total cost is competitive with the current cost of manual intake."
+    ],
+    "open_questions": [
+      "Will the document processing engine be capable of handling multi-document submissions efficiently?",
+      "Will the OCR and NLP technologies used be advanced enough to ensure accurate extraction of all required fields?",
+      "Will the confidence scoring engine be capable of assigning accurate confidence scores to all extracted fields?",
+      "Will the confidence scoring engine be capable of routing low-confidence fields to human reviewers?",
+      "Will the classification model be robust enough to ensure accurate classification of claims by line of business and complexity?",
+      "Will the fraud detection model be robust enough to ensure accurate flagging of potentially fraudulent claims?",
+      "Will the agent review interface be user-friendly enough to ensure efficient and accurate claim registration?",
+      "Will the model training and feedback loop be robust enough to continuously improve extraction accuracy?",
+      "Will the ClaimsCore 7 integration be robust and tested to ensure seamless registration of approved claims?",
+      "Will the Policy Administration System integration be robust and tested to ensure accurate validation of policy details?",
+      "Will the single sign-on integration be robust and tested to ensure secure user access?",
+      "Will the encryption and security measures be robust enough to ensure all data is encrypted in transit and at rest?",
+      "Will the compliance framework be robust and tested to provide a current SOC 2 Type II report?",
+      "Will the audit and access logging component be robust enough to ensure access to claimant personal information is logged and stored for seven years?",
+      "Will the monitoring and scaling platform be robust enough to ensure single-document submissions are processed end to end in under 2 minutes at the 95th percentile?",
+      "Will the monitoring and scaling platform be robust enough to ensure the solution can sustain a peak load of 6,000 submissions per day?",
+      "Will the monitoring and scaling platform be robust enough to ensure 99.5% availability during business hours?",
+      "Will the model governance and compliance component be robust enough to ensure model outputs are validated, hallucinated values are prevented from reaching ClaimsCore 7, and model versions are managed?",
+      "Will the model governance and compliance component be robust enough to ensure claimant data is not used to train models shared with other customers?",
+      "Will the compliance framework be robust enough to ensure compliance with PIPEDA and provincial privacy legislation?",
+      "Will the compliance framework be robust enough to ensure automated decisions that affect claimants are explainable on request?",
+      "Will the compliance framework be robust enough to support Harbourline's annual privacy impact assessment?",
+      "Will the delivery and change management component be robust enough to provide training for intake agents and supervisors and a change-management plan?",
+      "Will the support and operations component be robust enough to provide support during business hours with a 1-hour response time for severity-one incidents?",
+      "Will the support and operations component be robust enough to propose after-hours support arrangements?",
+      "Will the pricing and cost model be robust enough to provide pricing separately for implementation and annual run costs, broken down by volume tier?",
+      "Will the pricing and cost model be robust enough to support a pricing model that scales with claim volume?",
+      "Will the pricing and cost model be robust enough to ensure total cost is competitive with the current cost of manual intake?"
+    ],
+    "blocking_gaps": []
+  }
+}
