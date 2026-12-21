@@ -13,7 +13,7 @@ each run's `trace.jsonl`. Every run was local Ollama, so every run cost $0.
 | 4. First eval attempt and more fixes | 19:50, 20 Dec, to 00:45, 21 Dec | about 5 h |
 | 5. Fixes, second and third successes | 08:00 to 09:40, 21 Dec | about 1 h 40 min |
 | 6. Documentation and eval sanity pass | 09:40 to 11:36, 21 Dec | about 2 h |
-| 7. Demo video and README links | 11:36 to 13:41, 21 Dec | about 2 h (recording time not logged) |
+| 7. Demo link and README updates | 11:36 to 13:41, 21 Dec | about 2 h |
 | 8. Consistency eval and diagnostic | 13:48 to 18:19, 21 Dec | about 4 h 30 min, mostly machine time |
 
 - The build took 1 h 15 min of commits because each step was drafted with Claude as a coding assistant and committed as soon as I reviewed and approved it.
