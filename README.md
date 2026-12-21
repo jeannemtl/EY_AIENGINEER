@@ -141,7 +141,7 @@ rfp-agent calibrate                # judge vs your hand scores (fill eval/calibr
 
 The harness writes `eval/results/<timestamp>/report.md` and `results.json`:
 
-- **recall** against a hand-built ground truth (`eval/ground_truth.json`, 44 requirements),
+- **recall** against a drafted ground truth (`eval/ground_truth.json`, 44 requirements),
   matched by embedding similarity with an LLM tie-break for borderline pairs, one to one;
 - **precision**, both grounded (quote found in the RFP) and against the ground truth;
 - **LLM-as-judge** scores on a fixed rubric (`prompts/judge.md`), from a different model

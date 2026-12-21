@@ -1,7 +1,7 @@
 """Step 19: the evaluation harness's inputs, loaded offline and separately from any run.
 
 - The summary of a finished run (outputs/runs/<run_id>/summary.json).
-- A hand-built ground-truth file derived from the RFP (eval/ground_truth.json).
+- A drafted ground-truth file derived from the RFP (eval/ground_truth.json).
 
 Ground-truth items carry an anchor too, and load_ground_truth() checks every anchor
 against the RFP, so the reference list is held to the same grounding standard as the
