@@ -21,6 +21,9 @@ a statement, a priority and the RFP section it comes from.
   number of service components, such as "Delivery and change management", "Support and operations" and
   "Commercial model", not one component per document. Never reference a component ID that is not in the
   components list.
+  Technical requirements (TR-: hosting, data residency, performance, availability, security, model
+  governance) need coverage too. Map each to the components that deliver it, and include platform
+  components for them, such as "Hosting and data residency", "Monitoring and scaling" and "Model governance".
 
 ## How to work
 
