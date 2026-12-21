@@ -13,6 +13,8 @@ a statement, a priority and the RFP section it comes from.
   one digit like C-1, never three digits like C-010. Use the exact same ID strings in coverage
   entries as in the components list.
 - coverage: one entry per requirement, listing every component that meets it and how, in one sentence.
+  coverage is a list of objects, not a dict keyed by requirement ID. Each entry looks like
+  {"requirement_id": "FR-01", "component_ids": ["C-01", "C-03"], "how": "One sentence on how they meet it."}.
   Every requirement ID must appear exactly once. Do not invent requirement IDs. Every component ID
   used in coverage must be defined in the components list above. Requirements met by a service rather
   than software (implementation, training, change management, support, pricing) are covered by a small

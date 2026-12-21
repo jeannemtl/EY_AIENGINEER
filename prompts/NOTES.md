@@ -102,3 +102,4 @@ Record prompt changes here with the version before and after and what the eval s
 | 2026-12-20 | architecte | ca8a7e7da4 | 517dbc4df3 | qwen3:8b padded component IDs inconsistently (C-010 vs C-10), failing every retry | ID format pinned; code also normalises IDs |
 | 2026-12-20 | architecte | 517dbc4df3 | a4c23beb66 | Coverage referenced components it never defined | Phantom references gone; components grew to 17 |
 | 2026-12-20 | architecte, extracteur | a4c23beb66, 83b36912e5 | e56783c886, 9026e0de83 | Proposal deliverables (pricing plan, references, CVs) extracted as requirements and designed as components | To measure in the next eval run |
+| 2026-12-21 | architecte | e56783c886 | 1dab7b491d | First attempt of every run returned coverage as a dict keyed by requirement ID instead of a list of entries | One-line example of the entry shape; check attempt 1 in the next run |
