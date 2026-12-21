@@ -12,11 +12,13 @@ each run's `trace.jsonl`. Every run was local Ollama, so every run cost $0.
 | 3. First real runs, fixes, first success | 15:38 to 19:50, 20 Dec | about 4 h 10 min |
 | 4. First eval attempt and more fixes | 19:50, 20 Dec, to 00:45, 21 Dec | about 5 h |
 | 5. Fixes, second and third successes | 08:00 to 09:40, 21 Dec | about 1 h 40 min |
-| 6. Documentation and eval sanity pass | from 09:40, 21 Dec | in progress |
+| 6. Documentation and eval sanity pass | 09:40 to 11:36, 21 Dec | about 2 h |
+| 7. Demo video and README links | 11:36 to 13:41, 21 Dec | about 2 h (recording time not logged) |
+| 8. Consistency eval and diagnostic | 13:48 to 18:19, 21 Dec | about 4 h 30 min, mostly machine time |
 
 - The build took 1 h 15 min of commits because each step was drafted with Claude as a coding assistant and committed as soon as I reviewed and approved it.
 - Most of the time after the build was spent waiting on runs: one full run takes 35 to 45 minutes on a laptop with qwen3:8b.
-- Recorded run time adds up to about 7 h 20 min. The token spend across all runs is about 1.4 million tokens.
+- Recorded run time adds up to about 7 h 20 min before the consistency eval, which added 4 h 17 min. The token spend across all runs is about 1.4 million tokens.
 
 ## 2. Build, 20 December
 
@@ -44,9 +46,14 @@ Each failed run exposed one cause, and each cause got one fix before the next ru
 | **3393ce** | 21 Dec, morning | 40 min | **Second success**: 41 requirements, 18 components, 34 of 41 mapped | Empty coverage filled from component names (08:31); technical requirements need coverage (08:44) |
 | 5 launches | 21 Dec, morning | under 7 min | Stopped at start: killed by foreground launches | Launch in the background |
 | **2680b3** | 08:57, 21 Dec | 42 min | **Third success**: 41 of 41 mapped, Architecte passed first try | None needed |
-| eval 7971c0 | 09:56, 21 Dec | running | Eval sanity pass with all fixes | |
+| eval 7971c0 | 09:56, 21 Dec | 42 min | Eval sanity pass: 1 run, recall 77%, grounded precision 100% | None needed |
+| eval 184804Z | 13:48, 21 Dec | 4 h 17 min | **Consistency eval**: full pipeline valid 3 of 3, recall 73% ± 3%, judge 4.20; both baselines failed 3 of 3 | None needed |
+| 8b9bab (debug, no tools) | 18:05, 21 Dec | under 15 min | Diagnostic: failed on two anchors over 300 characters | Recorded in DECISIONS.md; no fix |
 
-## 6. Documentation, 21 December
+## 6 to 8. Documentation, demo and consistency eval, 21 December
 
 - 09:59: DECISIONS.md pushed.
 - 10:25: ASSUMPTIONS.md pushed.
+- 10:33 to 11:36: TIME_LOG.md, README diagram, eval sample result, sample output and trace pushed.
+- 13:33 to 13:41: demo video linked, deliverables linked, prompt notes simplified, ground-truth assumption made explicit.
+- 18:08 to 18:19: 3-run eval report, README results table and DECISIONS rows on the baseline failures pushed.
