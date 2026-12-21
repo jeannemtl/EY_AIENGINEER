@@ -117,6 +117,13 @@ rfp-agent explain outputs/runs/<run_id> R-01  # how a claim traces back to the R
 
 Cost is $0 on local Ollama; set a hosted model's price in `[pricing]` to report a shadow cost.
 
+A small Streamlit dashboard shows the same eval results and traces as charts (stretch goal):
+
+```bash
+pip install -e ".[dashboard]"
+streamlit run dashboard.py
+```
+
 Sample from run `20261221T001644Z-ef433e` (qwen3:8b on a laptop, first end-to-end success; the second,
 `3393ce`, took 40 minutes with 92,763 tokens in and 30,115 out): 12 LLM calls,
 84,535 tokens in and 25,073 out, $0.00, 34 minutes wall time. Seven `validation_retry`, seven `format_fallback`
@@ -195,6 +202,7 @@ suite needs no LLM and runs in a few seconds.
 | [`eval/`](eval/) | ground truth, matching, metrics, judge and calibration, variance, baselines, trace tables, harness |
 | [`outputs/sample/`](outputs/sample/) | a sample result: [summary.md](outputs/sample/summary.md) and [summary.json](outputs/sample/summary.json) from run 2680b3 |
 | [`inputs/`](inputs/) | the RFP brief (synthetic, see [ASSUMPTIONS.md](ASSUMPTIONS.md)) |
+| [`dashboard.py`](dashboard.py) | optional Streamlit dashboard over eval results and traces |
 | [`tests/`](tests/) | unit and end-to-end tests |
 | [DECISIONS.md](DECISIONS.md) | trade-offs, failure modes and fixes |
 | [ASSUMPTIONS.md](ASSUMPTIONS.md) | assumptions about the input, model and ground truth |
