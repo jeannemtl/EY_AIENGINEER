@@ -1,0 +1,413 @@
+{
+  "timestamp": "20261221T145623Z",
+  "runs_per_config": 1,
+  "generator": "qwen3:8b",
+  "judge": null,
+  "embeddings": "nomic-embed-text",
+  "ground_truth": "eval/ground_truth.json",
+  "rfp": "inputs/rfp_brief.md",
+  "configs": {
+    "full": {
+      "summary": {
+        "config": "full",
+        "runs": 1,
+        "schema_valid_rate": 1.0,
+        "errors": [],
+        "metrics": {
+          "recall": {
+            "mean": 0.773,
+            "std": 0.0,
+            "min": 0.773,
+            "max": 0.773
+          },
+          "precision_grounded": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_vs_ground_truth": {
+            "mean": 0.829,
+            "std": 0.0,
+            "min": 0.829,
+            "max": 0.829
+          },
+          "traceable_share": {
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "judge_mean": null,
+          "extracted": {
+            "mean": 41,
+            "std": 0.0,
+            "min": 41,
+            "max": 41
+          }
+        },
+        "requirement_overlap": {
+          "pairs": 0,
+          "overlap": null
+        }
+      },
+      "observability": {
+        "runs": 1,
+        "agents": {
+          "extracteur": {
+            "llm_calls": 2,
+            "input_tokens": 10729,
+            "output_tokens": 10089,
+            "cost_usd": 0.0,
+            "p50_ms": 285161.7,
+            "p95_ms": 401240.8,
+            "max_ms": 401240.8
+          },
+          "architecte": {
+            "llm_calls": 1,
+            "input_tokens": 4561,
+            "output_tokens": 3390,
+            "cost_usd": 0.0,
+            "p50_ms": 234664.0,
+            "p95_ms": 234664.0,
+            "max_ms": 234664.0
+          },
+          "critique": {
+            "llm_calls": 5,
+            "input_tokens": 53349,
+            "output_tokens": 19126,
+            "cost_usd": 0.0,
+            "p50_ms": 410966.9,
+            "p95_ms": 427743.5,
+            "max_ms": 427743.5
+          }
+        },
+        "tools": {
+          "check_coverage": {
+            "calls": 1,
+            "failures": 0,
+            "p50_ms": 0.1,
+            "p95_ms": 0.1,
+            "max_ms": 0.1
+          },
+          "validate_risks": {
+            "calls": 2,
+            "failures": 0,
+            "p50_ms": 0.5,
+            "p95_ms": 1.1,
+            "max_ms": 1.1
+          }
+        },
+        "events": {
+          "run_start": 1,
+          "validation_retry": 2,
+          "format_fallback": 2,
+          "stage_done": 3,
+          "run_end": 1
+        },
+        "totals": {
+          "llm_calls": 8,
+          "input_tokens": 68639,
+          "output_tokens": 32605,
+          "cost_usd": 0.0,
+          "tool_calls": 3,
+          "llm_latency": {
+            "p50_ms": 285161.7,
+            "p95_ms": 427743.5,
+            "max_ms": 427743.5
+          },
+          "wall_time_s_per_run": 2498.3
+        }
+      },
+      "missed_most_often": [
+        [
+          "GT-F03",
+          1
+        ],
+        [
+          "GT-F11",
+          1
+        ],
+        [
+          "GT-F17",
+          1
+        ],
+        [
+          "GT-F18",
+          1
+        ],
+        [
+          "GT-F19",
+          1
+        ],
+        [
+          "GT-F20",
+          1
+        ],
+        [
+          "GT-I01",
+          1
+        ],
+        [
+          "GT-I02",
+          1
+        ],
+        [
+          "GT-I03",
+          1
+        ],
+        [
+          "GT-I04",
+          1
+        ]
+      ],
+      "per_run": [
+        {
+          "run_id": "20261221T145623Z-7971c0",
+          "schema_valid": true,
+          "extracted": 41,
+          "ground_truth": 44,
+          "matched": 34,
+          "recall": 0.773,
+          "recall_by_category": {
+            "functional": 0.739,
+            "technical": 1.0,
+            "implicit": 0.0
+          },
+          "precision_grounded": 1.0,
+          "precision_vs_ground_truth": 0.829,
+          "traceable_share": 1.0,
+          "matched_by_judge": 0,
+          "missed": [
+            "GT-F03",
+            "GT-F11",
+            "GT-F17",
+            "GT-F18",
+            "GT-F19",
+            "GT-F20",
+            "GT-I01",
+            "GT-I02",
+            "GT-I03",
+            "GT-I04"
+          ],
+          "unmatched_extracted": [
+            "FR-20",
+            "FR-21",
+            "FR-22",
+            "FR-23",
+            "FR-24",
+            "FR-29",
+            "TR-02"
+          ],
+          "matches": [
+            {
+              "extracted_id": "FR-15",
+              "truth_id": "GT-T03",
+              "similarity": 0.985,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-34",
+              "truth_id": "GT-F23",
+              "similarity": 0.966,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-03",
+              "truth_id": "GT-T09",
+              "similarity": 0.955,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-19",
+              "truth_id": "GT-T08",
+              "similarity": 0.951,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-04",
+              "truth_id": "GT-F05",
+              "similarity": 0.948,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-32",
+              "truth_id": "GT-F21",
+              "similarity": 0.945,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-05",
+              "truth_id": "GT-F06",
+              "similarity": 0.935,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-07",
+              "truth_id": "GT-F08",
+              "similarity": 0.93,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-08",
+              "truth_id": "GT-F09",
+              "similarity": 0.93,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-01",
+              "truth_id": "GT-F01",
+              "similarity": 0.921,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-14",
+              "truth_id": "GT-T02",
+              "similarity": 0.916,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-01",
+              "truth_id": "GT-T04",
+              "similarity": 0.912,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-26",
+              "truth_id": "GT-F15",
+              "similarity": 0.91,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-25",
+              "truth_id": "GT-T14",
+              "similarity": 0.909,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-05",
+              "truth_id": "GT-T11",
+              "similarity": 0.906,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-33",
+              "truth_id": "GT-F22",
+              "similarity": 0.903,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-07",
+              "truth_id": "GT-T13",
+              "similarity": 0.901,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-04",
+              "truth_id": "GT-T10",
+              "similarity": 0.9,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-28",
+              "truth_id": "GT-F16",
+              "similarity": 0.897,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-02",
+              "truth_id": "GT-F02",
+              "similarity": 0.896,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-03",
+              "truth_id": "GT-F04",
+              "similarity": 0.889,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-30",
+              "truth_id": "GT-T16",
+              "similarity": 0.888,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-12",
+              "truth_id": "GT-F14",
+              "similarity": 0.881,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-16",
+              "truth_id": "GT-T05",
+              "similarity": 0.881,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-06",
+              "truth_id": "GT-F07",
+              "similarity": 0.875,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-13",
+              "truth_id": "GT-T01",
+              "similarity": 0.868,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-10",
+              "truth_id": "GT-F12",
+              "similarity": 0.863,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-27",
+              "truth_id": "GT-T15",
+              "similarity": 0.86,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-09",
+              "truth_id": "GT-F10",
+              "similarity": 0.838,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "TR-06",
+              "truth_id": "GT-T12",
+              "similarity": 0.837,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-11",
+              "truth_id": "GT-F13",
+              "similarity": 0.835,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-18",
+              "truth_id": "GT-T07",
+              "similarity": 0.823,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-17",
+              "truth_id": "GT-T06",
+              "similarity": 0.814,
+              "decided_by": "embedding"
+            },
+            {
+              "extracted_id": "FR-31",
+              "truth_id": "GT-T17",
+              "similarity": 0.812,
+              "decided_by": "embedding"
+            }
+          ],
+          "judge_mean": null
+        }
+      ]
+    }
+  }
+}
