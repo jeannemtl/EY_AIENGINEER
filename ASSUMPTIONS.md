@@ -43,8 +43,14 @@
 
 ## Evaluation
 
-17. The ground truth (44 requirements, 5 ambiguities) is correct and complete enough.
-    - Why: it was drafted by the same AI assistant that wrote the synthetic RFP, with a source section for each item, and was not independently labelled.
+17. The ground truth (`eval/ground_truth.json`: 44 requirements, 5 ambiguities) is correct and complete enough to score the agent.
+    - Why: it is the only answer key available, and each item cites the RFP section it comes from.
+    - The ground truth was drafted by an AI assistant (Claude), the same one that wrote the synthetic RFP.
+    - No person labelled the ground truth independently.
+    - Recall and precision vs ground truth are measured against this list, so its errors become scoring errors.
+    - A real requirement missing from the list makes a correct extraction count as wrong.
+    - Grounded precision does not use the list, so it is unaffected.
+    - A person should review the list before the recall and precision numbers are trusted.
 18. An embedding similarity of 0.80 or more means two requirements are the same.
     - Why: it catches paraphrases that exact matching misses; pairs between 0.65 and 0.80 go to the judge.
 19. A judge from another model family (`llama3.1:8b`) is fair enough.
