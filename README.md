@@ -66,7 +66,8 @@ pip install -e . --no-deps
 pytest -q                          # all tests pass; no model needed
 ```
 
-**4. Run the agents once on the RFP** (a few minutes on a laptop):
+**4. Run the agents once on the RFP.** On a laptop with qwen3:8b a run takes about 35 to 40 minutes,
+so start it in a normal terminal, not in a tool that stops long commands:
 
 ```bash
 rfp-agent run                                   # uses inputs/rfp_brief.md
@@ -85,8 +86,8 @@ rfp-agent explain outputs/runs/<run_id> R-01   # how a risk traces back to the R
 **6. Run the evaluation**, small first:
 
 ```bash
-rfp-agent eval --configs full --runs 1 --no-judge   # quick check
-rfp-agent eval --runs 3                              # full comparison: 3 configurations x 3 runs
+rfp-agent eval --configs full --runs 1 --no-judge   # quick check: one full run, about 40 minutes
+rfp-agent eval --runs 3                              # full comparison: 3 configurations x 3 runs (overnight on 8B)
 ```
 
 The report is written to `eval/results/<timestamp>/report.md`.
@@ -113,7 +114,8 @@ rfp-agent explain outputs/runs/<run_id> R-01  # how a claim traces back to the R
 
 Cost is $0 on local Ollama; set a hosted model's price in `[pricing]` to report a shadow cost.
 
-Sample from run `20261221T001644Z-ef433e` (qwen3:8b on a laptop, first end-to-end success): 12 LLM calls,
+Sample from run `20261221T001644Z-ef433e` (qwen3:8b on a laptop, first end-to-end success; the second,
+`3393ce`, took 40 minutes with 92,763 tokens in and 30,115 out): 12 LLM calls,
 84,535 tokens in and 25,073 out, $0.00, 34 minutes wall time. Seven `validation_retry`, seven `format_fallback`
 (the Ollama 500, all absorbed) and one `format_enforced` event.
 
@@ -147,8 +149,8 @@ and run `rfp-agent eval --ground-truth eval/ground_truth_<name>.json`.
 
 ## Configuration
 
-Everything tunable is in `config.toml`: models, temperature, seed, `num_ctx`, loop caps,
-retry limit, revision rounds, matching thresholds, pricing, debug. Unknown keys are
+Everything tunable is in `config.toml`: models, temperature, seed, `num_ctx`, the output cap per reply
+(`max_output_tokens`), timeout, loop caps, the optional check-tool request (`check_nudge`), retry limit, revision rounds, matching thresholds, pricing, debug. Unknown keys are
 rejected so a typo can't silently fall back to a default.
 
 ## Tests
