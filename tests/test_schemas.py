@@ -63,3 +63,18 @@ def test_long_prose_is_trimmed_but_long_anchor_still_fails():
     assert len(r.rationale) == 300 and r.rationale.endswith("...")
     with pytest.raises(ValidationError):
         Requirement.model_validate({**base, "anchor": "y" * 350})
+
+
+def test_empty_coverage_is_filled_from_named_component_or_dropped():
+    from rfp_agent.schemas import Approach
+    approach = Approach.model_validate({
+        "overview": "A claims intake platform with extraction, validation and human review built in." * 1,
+        "components": [{"id": "C-01", "name": "Policy Validation Service", "purpose": "Checks policies in the core system."},
+                       {"id": "C-02", "name": "Review Queue", "purpose": "Routes low-confidence claims to staff."}],
+        "coverage": [
+            {"requirement_id": "FR-14", "component_ids": [], "how": "The Policy Validation Service looks up the policy."},
+            {"requirement_id": "FR-15", "component_ids": [], "how": "Handled by something not defined here."},
+            {"requirement_id": "FR-16", "component_ids": ["C-02"], "how": "Staff review flagged claims in the queue."},
+        ],
+    })
+    assert [(e.requirement_id, e.component_ids) for e in approach.coverage] == [("FR-14", ["C-01"]), ("FR-16", ["C-02"])]

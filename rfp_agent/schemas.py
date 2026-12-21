@@ -137,6 +137,30 @@ class Approach(_Strict):
     components: list[Component] = Field(min_length=1)
     coverage: list[CoverageEntry] = Field(min_length=1)
 
+    @model_validator(mode="before")
+    @classmethod
+    def _fill_empty_coverage(cls, data: Any) -> Any:
+        """A coverage entry with no component IDs: take the components its "how" names, else drop it.
+
+        qwen3:8b wrote FR-14's "how" around "Policy Validation Service" but left component_ids
+        empty on all 5 attempts (run 3393ce). Matching defined component names is deterministic;
+        an entry with no match is dropped, so the requirement shows up as uncovered instead of
+        failing the whole approach."""
+        if not isinstance(data, dict) or not isinstance(data.get("coverage"), list):
+            return data
+        names = {c["id"]: str(c.get("name", "")).lower() for c in data.get("components") or []
+                 if isinstance(c, dict) and c.get("id") and c.get("name")}
+        coverage = []
+        for entry in data["coverage"]:
+            if isinstance(entry, dict) and not entry.get("component_ids"):
+                how = str(entry.get("how", "")).lower()
+                found = [cid for cid, name in names.items() if name and name in how]
+                if not found:
+                    continue
+                entry = {**entry, "component_ids": found}
+            coverage.append(entry)
+        return {**data, "coverage": coverage}
+
     @model_validator(mode="after")
     def _check_refs(self) -> "Approach":
         problems = []
