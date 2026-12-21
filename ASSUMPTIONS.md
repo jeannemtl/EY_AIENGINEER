@@ -43,8 +43,8 @@
 
 ## Evaluation
 
-17. The hand-built ground truth (44 requirements, 5 ambiguities) is correct and complete enough.
-    - Why: it was written from the same RFP, with a source section for each item.
+17. The ground truth (44 requirements, 5 ambiguities) is correct and complete enough.
+    - Why: it was drafted by the same AI assistant that wrote the synthetic RFP, with a source section for each item, and was not independently labelled.
 18. An embedding similarity of 0.80 or more means two requirements are the same.
     - Why: it catches paraphrases that exact matching misses; pairs between 0.65 and 0.80 go to the judge.
 19. A judge from another model family (`llama3.1:8b`) is fair enough.
