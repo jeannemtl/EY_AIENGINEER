@@ -6,22 +6,19 @@ observability (tokens, latency, cost). Runs fully locally on [Ollama](https://ol
 
 ## How it works
 
+```mermaid
+flowchart TD
+    A["RFP brief<br/>inputs/rfp_brief.md"] --> B["Split into numbered sections"]
+    B --> E["<b>1. Extracteur</b><br/>finds the requirements<br/><i>tools: search_rfp, lookup_section,<br/>validate_requirements</i>"]
+    E -->|"requirements, each with a checked quote"| R["<b>2. Architecte</b><br/>designs the solution<br/><i>tools: search_rfp, lookup_section,<br/>find_uncovered_requirements</i>"]
+    R -->|"approach covering every requirement"| C["<b>3. Critique</b><br/>finds the risks<br/><i>tools: check_coverage, validate_risks,<br/>search_rfp, lookup_section</i>"]
+    C -->|"blocking gaps: revise once"| R
+    C -->|"no blocking gaps"| M["Merge (plain Python)<br/>ranks risks"]
+    M --> O["outputs/runs/RUN_ID/<br/>summary.md, summary.json,<br/>trace.jsonl, config.json"]
 ```
-inputs/rfp_brief.md
-      │  load + split into numbered sections (index held in memory)
-      ▼
-┌──────────────┐  requirements   ┌──────────────┐  approach   ┌──────────────┐
-│  Extracteur  │ ──────────────▶ │  Architecte  │ ──────────▶ │   Critique   │
-│ search_rfp   │   (validated    │ lookup_sect. │ (validated  │ check_cover. │
-│ lookup_sect. │    + anchors    │ search_rfp   │  + full     │ validate_    │
-│ validate_req.│    checked)     │ find_uncov.  │  coverage)  │   risks ...  │
-└──────────────┘                 └──────────────┘ ◀────────── └──────────────┘
-                                        one revision round if blocking gaps
-                                                      │
-                     merge (plain Python) ◀───────────┘
-                           ▼
-        outputs/runs/<run_id>/ summary.json · summary.md · trace.jsonl · config.json
-```
+
+Every arrow between agents is checked in code: the output must match its schema, and quotes and IDs
+must exist. A failed check is sent back to the same agent to fix, up to the retry limit.
 
 - **One hand-written agent loop**, used three times with different prompts, tools and
   output schemas (`rfp_agent/agent.py`). The model decides when to call tools; the loop
