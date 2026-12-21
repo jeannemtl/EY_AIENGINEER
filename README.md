@@ -162,10 +162,8 @@ Sample result, [`eval/results/20261221T184804Z/report.md`](eval/results/20261221
 | single prompt | 0 of 3 | n/a | n/a | n/a | n/a | n/a | 77,086 | n/a |
 
 - The full pipeline produced a valid summary in every run, with no invented requirements.
-- Run overlap is the share of extracted requirements two runs have in common (Jaccard).
-- Every run missed the same 9 ground-truth items: all 4 implicit requirements and 5 functional ones.
-- Both baselines failed every run at the schema check (no valid output after 5 attempts); see DECISIONS.md.
-- An earlier single-run result is in [`eval/results/20261221T145623Z/`](eval/results/20261221T145623Z/report.md).
+- Both baselines failed every run at the schema check.
+- Every run missed the same 9 items: the 4 implicit requirements and 5 functional ones.
 
 To evaluate another RFP, write its answer key (same format, naming the RFP in `"rfp"`)
 and run `rfp-agent eval --ground-truth eval/ground_truth_<name>.json`.
