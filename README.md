@@ -72,22 +72,14 @@ so start it in a normal terminal, not in a tool that stops long commands:
 
 ```bash
 rfp-agent run                                   # uses inputs/rfp_brief.md
-rfp-agent run --input inputs/other.md --debug   # another RFP, saving full prompts and responses
+rfp-agent run --input path/to/rfp.md --debug    # any other RFP, saving full prompts and responses
 ```
 
 It prints the run folder at the end. Open `outputs/runs/<run_id>/summary.md` to read the result.
 To see a result without running anything, read [outputs/sample/summary.md](outputs/sample/summary.md)
 (run 2680b3: 41 requirements, 18 components, 41 of 41 mapped, 30 risks).
 
-**5. Optional: open the dashboard** to see the eval results and any run's trace as charts.
-It only reads files, so it works on the committed sample results without running anything:
-
-```bash
-pip install streamlit==1.69.0
-streamlit run dashboard.py                      # opens http://localhost:8501
-```
-
-**5. Look inside the run:**
+**5. Look inside the run** (or try it now on the committed sample, `outputs/sample`):
 
 ```bash
 rfp-agent trace outputs/runs/<run_id>          # tokens, latency, cost per agent and tool
@@ -102,6 +94,14 @@ rfp-agent eval --runs 3                              # full comparison: 3 config
 ```
 
 The report is written to `eval/results/<timestamp>/report.md`.
+
+**7. Optional: open the dashboard** to see the eval results and any run's trace as charts.
+It only reads files, so it works on the committed sample results without running anything:
+
+```bash
+pip install streamlit==1.69.0
+streamlit run dashboard.py                      # opens http://localhost:8501
+```
 
 If a run fails, rerun it with `--debug`: `messages.jsonl` in the run folder then holds
 every prompt and response, and `trace.jsonl` shows where it stopped.
@@ -125,18 +125,17 @@ rfp-agent explain outputs/runs/<run_id> R-01  # how a claim traces back to the R
 
 Cost is $0 on local Ollama; set a hosted model's price in `[pricing]` to report a shadow cost.
 
-The same numbers are shown as charts in the Streamlit dashboard (`streamlit run dashboard.py`, see How to run, step 5).
+The same numbers are shown as charts in the Streamlit dashboard (`streamlit run dashboard.py`, see How to run, step 7).
 
-Sample from run `20261221T001644Z-ef433e` (qwen3:8b on a laptop, first end-to-end success; the second,
-`3393ce`, took 40 minutes with 92,763 tokens in and 30,115 out): 12 LLM calls,
-84,535 tokens in and 25,073 out, $0.00, 34 minutes wall time. Seven `validation_retry`, seven `format_fallback`
-(the Ollama 500, all absorbed) and one `format_enforced` event.
+Sample, `rfp-agent trace outputs/sample` (run 2680b3, qwen3:8b on a laptop): 8 LLM calls and 3 tool calls,
+68,639 tokens in and 32,605 out, $0.00, 42 minutes wall time. Two `validation_retry` and two `format_fallback`
+events (the Ollama 500 on schema mode, absorbed).
 
 | Agent | LLM calls | Tokens in | Tokens out | p50 s | p95 s |
 |---|---|---|---|---|---|
-| extracteur | 4 | 26,793 | 12,521 | 222 | 256 |
-| architecte | 4 | 27,341 | 8,741 | 134 | 265 |
-| critique | 4 | 30,401 | 3,811 | 62 | 116 |
+| extracteur | 2 | 10,729 | 10,089 | 290 | 411 |
+| architecte | 1 | 4,561 | 3,390 | 242 | 242 |
+| critique | 5 | 53,349 | 19,126 | 419 | 424 |
 
 The 3-run eval (`eval/results/20261221T184804Z/report.md`), full pipeline: 28 LLM calls and 5 tool calls
 (check_coverage 3, validate_risks 2, no failures) over 3 runs, about 93,600 tokens and 32 minutes per run, $0.

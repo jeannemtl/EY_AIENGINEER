@@ -59,7 +59,7 @@ with quality:
         table = pd.DataFrame(rows).set_index("config")
         shares = ["valid runs", "recall", "precision (grounded)", "precision (vs GT)", "run overlap"]
         st.subheader("Quality by configuration (mean across runs)")
-        st.dataframe(table, use_container_width=True,
+        st.dataframe(table, width="stretch",
                      column_config={c: st.column_config.NumberColumn(format="percent") for c in shares})
         st.bar_chart(table[shares[:4]].fillna(0), stack=False, y_label="share")
 
@@ -69,7 +69,7 @@ with quality:
             st.subheader("Per run")
             st.dataframe(pd.DataFrame(c["per_run"])[
                 ["run_id", "extracted", "matched", "recall", "precision_grounded", "precision_vs_ground_truth"]],
-                use_container_width=True)
+                width="stretch")
             st.subheader("Ground-truth items missed most often")
             st.dataframe(pd.DataFrame(c["missed_most_often"], columns=["item", "times missed"]), hide_index=True)
         else:
@@ -95,7 +95,7 @@ with observability:
         for col in ("p50_ms", "p95_ms", "max_ms"):
             agents[col.replace("_ms", " s")] = (agents.pop(col) / 1000).round(1)
         st.subheader("Per agent")
-        st.dataframe(agents, use_container_width=True)
+        st.dataframe(agents, width="stretch")
         left, right = st.columns(2)
         left.caption("Tokens in and out")
         left.bar_chart(agents[["input_tokens", "output_tokens"]], stack=False)
@@ -113,4 +113,4 @@ with observability:
             "tokens": (row.get("input_tokens") or 0) + (row.get("output_tokens") or 0) or None,
             "latency s": round(row["latency_ms"] / 1000, 1) if row.get("latency_ms") else None,
         } for row in rows])
-        st.dataframe(timeline, use_container_width=True, hide_index=True)
+        st.dataframe(timeline, width="stretch", hide_index=True)
