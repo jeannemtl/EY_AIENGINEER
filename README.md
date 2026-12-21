@@ -201,9 +201,13 @@ suite needs no LLM and runs in a few seconds.
 
 | Deliverable | Where |
 |---|---|
-| Working app (code + README) | `rfp_agent/`, this file |
-| Prompt assets with notes | `prompts/`, `prompts/NOTES.md` |
-| Evaluation harness with sample results | `eval/`, `rfp-agent eval`, `eval/results/` |
-| Observability | `trace.jsonl`, `rfp-agent trace` |
+| Working app | [`rfp_agent/`](rfp_agent/), run instructions in [How to run](#how-to-run) |
+| Prompt assets with notes | [`prompts/`](prompts/), [`prompts/NOTES.md`](prompts/NOTES.md) |
+| Evaluation harness | [`eval/`](eval/), answer key [`eval/ground_truth.json`](eval/ground_truth.json) |
+| Sample eval results | [`eval/results/20261221T145623Z/report.md`](eval/results/20261221T145623Z/report.md) |
+| Sample output | [`outputs/sample/summary.md`](outputs/sample/summary.md), [`summary.json`](outputs/sample/summary.json) |
+| Observability | [`outputs/sample/trace.jsonl`](outputs/sample/trace.jsonl), see [Observability](#observability) |
 | DECISIONS.md | [DECISIONS.md](DECISIONS.md) |
-| Demo | 3 to 5 minute recording (link to be added) |
+| ASSUMPTIONS.md | [ASSUMPTIONS.md](ASSUMPTIONS.md) |
+| Time log | [TIME_LOG.md](TIME_LOG.md) |
+| Demo (5 min) | [YouTube: RFP Agent code walkthrough](https://www.youtube.com/watch?v=8TPF6oQCFcg) |
