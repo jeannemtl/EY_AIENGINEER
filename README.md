@@ -187,12 +187,12 @@ suite needs no LLM and runs in a few seconds.
 
 | Path | Contents |
 |---|---|
-| `rfp_agent/` | the app: loader, sections, trace, config, llm, tools, agent, stage, schemas, grounding, the three agents, pipeline, merge, traceability, cli |
-| `prompts/` | the agents' and judge's prompts, plus [`NOTES.md`](prompts/NOTES.md) on why they work |
-| `eval/` | ground truth, matching, metrics, judge and calibration, variance, baselines, trace tables, harness |
-| `outputs/sample/` | a sample result: summary.md and summary.json from run 2680b3 |
-| `inputs/` | the RFP brief (synthetic, see [ASSUMPTIONS.md](ASSUMPTIONS.md)) |
-| `tests/` | unit and end-to-end tests |
+| [`rfp_agent/`](rfp_agent/) | the app: loader, sections, trace, config, llm, tools, agent, stage, schemas, grounding, the three agents, pipeline, merge, traceability, cli |
+| [`prompts/`](prompts/) | the agents' and judge's prompts, plus [`NOTES.md`](prompts/NOTES.md) on why they work |
+| [`eval/`](eval/) | ground truth, matching, metrics, judge and calibration, variance, baselines, trace tables, harness |
+| [`outputs/sample/`](outputs/sample/) | a sample result: [summary.md](outputs/sample/summary.md) and [summary.json](outputs/sample/summary.json) from run 2680b3 |
+| [`inputs/`](inputs/) | the RFP brief (synthetic, see [ASSUMPTIONS.md](ASSUMPTIONS.md)) |
+| [`tests/`](tests/) | unit and end-to-end tests |
 | [DECISIONS.md](DECISIONS.md) | trade-offs, failure modes and fixes |
 | [ASSUMPTIONS.md](ASSUMPTIONS.md) | assumptions about the input, model and ground truth |
 | [TIME_LOG.md](TIME_LOG.md) | roughly how long each part took |
