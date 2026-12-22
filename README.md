@@ -42,6 +42,9 @@ Why it is built this way, and every failure seen in real runs with its fix: [DEC
 
 Requirements: Python 3.11+, and about 8 GB of free memory for an 8B model.
 
+Steps 1 to 6 run everything from the command line, with no dashboard. Step 7 adds the optional dashboard,
+which only shows the same results as charts.
+
 **1. Install Ollama**, which runs the models locally: download it from
 [ollama.com/download](https://ollama.com/download) and open it. It runs in the background
 (or start it with `ollama serve`).
