@@ -4,7 +4,7 @@ An agentic workflow that reads an RFP brief and produces a structured solution s
 (**requirements, approach, risks**), with an offline evaluation harness and trace-based
 observability (tokens, latency, cost). Runs fully locally on [Ollama](https://ollama.com).
 
-**Demo (5 min):** [RFP Agent code walkthrough on YouTube](https://www.youtube.com/watch?v=8TPF6oQCFcg)
+**Demo (5 min):** [RFP Agent code walkthrough on YouTube](https://www.youtube.com/watch?v=FEX5vaLfpRg)
 
 ## How it works
 
@@ -228,4 +228,4 @@ suite needs no LLM and runs in a few seconds.
 | DECISIONS.md | [DECISIONS.md](DECISIONS.md) |
 | ASSUMPTIONS.md | [ASSUMPTIONS.md](ASSUMPTIONS.md) |
 | Time log | [TIME_LOG.md](TIME_LOG.md) |
-| Demo (5 min) | [YouTube: RFP Agent code walkthrough](https://www.youtube.com/watch?v=8TPF6oQCFcg) |
+| Demo (5 min) | [YouTube: RFP Agent code walkthrough](https://www.youtube.com/watch?v=FEX5vaLfpRg) |
