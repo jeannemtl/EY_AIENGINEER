@@ -40,7 +40,7 @@ Why it is built this way, and every failure seen in real runs with its fix: [DEC
 
 ## How to run
 
-Requirements: Python 3.11+, and about 8 GB of free memory for an 8B model.
+Requirements: Python 3.11 or newer (tested on 3.13; the python3 built into macOS is 3.9, which is too old), and about 8 GB of free memory for an 8B model.
 
 Steps 1 to 6 run everything from the command line, with no dashboard. Step 7 adds the optional dashboard,
 which only shows the same results as charts.
@@ -70,7 +70,7 @@ pip install -e . --no-deps
 pytest -q                          # all tests pass; no model needed
 ```
 
-**4. Run the agents once on the RFP.** On a laptop with qwen3:8b a run takes about 35 to 40 minutes,
+**4. Run the agents once on the RFP.** On a laptop with qwen3:8b a run takes about 30 to 45 minutes,
 so start it in a normal terminal, not in a tool that stops long commands:
 
 ```bash
