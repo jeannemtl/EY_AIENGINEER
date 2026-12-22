@@ -5,7 +5,7 @@ Why each prompt in this folder is written the way it is.
 ## All prompts
 
 - Each prompt is a file in this folder.
-- Each prompt's version is a hash of its file, written into every trace line and every `summary.json`.
+- Each prompt's version is a hash of its file, written into every LLM call in the trace and into every `summary.json`.
 - Each agent has one role and one job, so its prompt stays short enough for an 8B model.
 - The output shape is enforced by a Pydantic schema, not only described in the prompt.
 - Each prompt tells the model what a program will check, which makes it more careful.
