@@ -1,6 +1,6 @@
 # Time log
 
-All times are Eastern (EST), 20 to 21 December 2026. Build times come from git commits; run times come from
+All times are Eastern (EST), 20 to 22 December 2026. Build times come from git commits; run times come from
 each run's `trace.jsonl`. Every run was local Ollama, so every run cost $0.
 
 ## Summary
@@ -15,7 +15,8 @@ each run's `trace.jsonl`. Every run was local Ollama, so every run cost $0.
 | 6. Documentation and eval sanity pass | 09:40 to 11:36, 21 Dec | about 2 h |
 | 7. Demo link and README updates | 11:36 to 13:41, 21 Dec | about 2 h |
 | 8. Consistency eval and diagnostic | 13:48 to 18:19, 21 Dec | about 4 h 30 min, mostly machine time |
-| **Total** | 14:23, 20 Dec, to 18:19, 21 Dec | **about 22 h 20 min** (the overnight gap not counted) |
+| 9. Streamlit dashboard (optional) | 18:35 to 18:43, 21 Dec, and 08:30, 22 Dec | about 10 min |
+| **Total** | 14:23, 20 Dec, to 18:43, 21 Dec | **about 22 h 30 min** (the overnight gap not counted) |
 
 - The build took 1 h 15 min of commits because each step was drafted with Claude as a coding assistant and committed as soon as I reviewed and approved it.
 - Most of the time after the build was spent waiting on runs: one full run takes 35 to 45 minutes on a laptop with qwen3:8b.
@@ -64,3 +65,8 @@ Each failed run exposed one cause, and each cause got one fix before the next ru
 - 10:33 to 11:36: TIME_LOG.md, README diagram, eval sample result, sample output and trace pushed.
 - 13:33 to 13:41: demo video linked, deliverables linked, prompt notes simplified, ground-truth assumption made explicit.
 - 18:08 to 18:19: 3-run eval report, README results table and DECISIONS rows on the baseline failures pushed.
+
+## 9. Streamlit dashboard, 21 and 22 December
+
+- 18:35 to 18:43, 21 Dec: `dashboard.py` and its README step pushed. It reads eval results and traces and makes no model calls.
+- 08:30, 22 Dec: the dashboard skips leftover `_partial_` eval folders.
