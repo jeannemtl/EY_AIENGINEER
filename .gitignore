@@ -6,3 +6,4 @@ outputs/runs/
 outputs/runs_archive/
 eval/results/*/runs/
 *.egg-info/
+eval/results/_*/

@@ -28,7 +28,9 @@ def mean(d: dict | None, *keys: str) -> float | None:
     return d
 
 
-results_dirs = sorted(Path("eval/results").glob("*/results.json"), reverse=True)
+# Folders starting with "_" (e.g. _partial_<timestamp>) are leftovers from interrupted evals, not results.
+results_dirs = sorted((p for p in Path("eval/results").glob("*/results.json") if not p.parent.name.startswith("_")),
+                      reverse=True)
 traces = [Path("outputs/sample/trace.jsonl"), *sorted(Path("outputs/runs").glob("*/trace.jsonl"), reverse=True)]
 traces = [t for t in traces if t.exists()]
 
